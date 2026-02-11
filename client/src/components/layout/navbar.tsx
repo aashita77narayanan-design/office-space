@@ -12,33 +12,46 @@ export function Navbar() {
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center transform group-hover:rotate-12 transition-transform">
               <div className="w-4 h-4 border-2 border-white rounded-sm" />
             </div>
-            <span className="font-heading font-bold text-xl tracking-tight text-foreground">
-              OFFICE SPACE.
+            <span className="font-heading font-bold text-xl tracking-tight text-foreground uppercase">
+              Officespaceindore
             </span>
           </a>
         </Link>
 
         {/* Navigation Links - Hidden on Mobile */}
         <div className="hidden md:flex items-center gap-8 font-medium text-sm text-muted-foreground">
-          <Link href="/"><a className="text-foreground hover:text-primary transition-colors">Home</a></Link>
-          <Link href="/about"><a className="hover:text-primary transition-colors">About Us</a></Link>
-          <div className="group relative cursor-pointer py-2">
-            <span className="hover:text-primary transition-colors flex items-center gap-1">
-              Pages <span className="text-[10px]">▼</span>
-            </span>
-          </div>
-          <Link href="/events"><a className="hover:text-primary transition-colors">Events</a></Link>
-          <Link href="/contact"><a className="hover:text-primary transition-colors">Contact Us</a></Link>
+          <Link href="/">
+            <a className="text-foreground hover:text-primary transition-colors">
+              Home
+            </a>
+          </Link>
+          <Link href="/about">
+            <a className="hover:text-primary transition-colors">About Us</a>
+          </Link>
+          <Link href="/services">
+            <a className="hover:text-primary transition-colors">Services</a>
+          </Link>
+          <Link href="/residential">
+            <a className="hover:text-primary transition-colors">Residential</a>
+          </Link>
+          <Link href="/events">
+            <a className="hover:text-primary transition-colors">Events</a>
+          </Link>
+          <Link href="/contact">
+            <a className="hover:text-primary transition-colors">Contact Us</a>
+          </Link>
         </div>
 
         {/* Action Buttons */}
         <div className="flex items-center gap-4">
-          <Button variant="ghost" size="sm" className="hidden sm:flex text-foreground hover:text-primary font-bold">
-            Sign In
-          </Button>
-          <Button size="sm" className="bg-primary hover:bg-primary/90 text-white font-bold px-6 rounded-full shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5">
-            Buy Now
-          </Button>
+          <Link href="/contact">
+             <Button
+               size="sm"
+               className="bg-primary hover:bg-primary/90 text-white font-bold px-6 rounded-full shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5"
+             >
+               Get In Touch
+             </Button>
+          </Link>
         </div>
       </div>
     </nav>

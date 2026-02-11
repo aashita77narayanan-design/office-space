@@ -4,34 +4,27 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus, Diamond, Star, Lightbulb, Target, Wallet, Quote } from "lucide-react";
+import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus, Diamond, Star, Lightbulb, Target, Wallet, Quote, Building, Briefcase, ShoppingBag } from "lucide-react";
 import heroImage from "@/assets/images/hero-new.jpg";
 import cardCollab from "@/assets/images/card-collab.jpg";
-import meetingRoom from "@/assets/images/meeting-room.jpg";
-import hotDesk from "@/assets/images/hot-desk.jpg";
-import dedicatedDesk from "@/assets/images/dedicated-desk.jpg";
-import privateOffice from "@/assets/images/private-office.jpg";
-import loungeArea from "@/assets/images/lounge-area.jpg";
 import aboutMeeting from "@/assets/images/about-meeting.jpg";
 import aboutStanding from "@/assets/images/about-standing.jpg";
 import locationGroup from "@/assets/images/location-group.jpg";
 import locationDesk from "@/assets/images/location-desk.jpg";
-import choose1 from "@/assets/images/choose-1.jpg";
-import choose2 from "@/assets/images/choose-2.jpg";
-import choose3 from "@/assets/images/choose-3.jpg";
-import choose4 from "@/assets/images/choose-4.jpg";
-import choose5 from "@/assets/images/choose-5.jpg";
-import choose6 from "@/assets/images/choose-6.jpg";
-import gallery1 from "@/assets/images/gallery-1.jpg";
-import gallery2 from "@/assets/images/gallery-2.jpg";
-import gallery3 from "@/assets/images/gallery-3.jpg";
-import gallery4 from "@/assets/images/gallery-4.jpg";
-import gallery5 from "@/assets/images/gallery-5.jpg";
+import serviceRetail from "@/assets/images/service-retail.jpg";
+import serviceItPark from "@/assets/images/service-itpark.jpg";
+import serviceWarehouse from "@/assets/images/service-warehouse.jpg";
 import testimonialVideo from "@/assets/images/testimonial-video.jpg";
 import avatarDaniel from "@/assets/images/avatar-daniel.jpg";
 import avatarLina from "@/assets/images/avatar-lina.jpg";
 import avatar1 from "@/assets/images/avatar-1.jpg";
 import avatar2 from "@/assets/images/avatar-2.jpg";
+import gallery1 from "@/assets/images/gallery-1.jpg";
+import gallery2 from "@/assets/images/gallery-2.jpg";
+import gallery3 from "@/assets/images/gallery-3.jpg";
+import gallery4 from "@/assets/images/gallery-4.jpg";
+import gallery5 from "@/assets/images/gallery-5.jpg";
+import { Link } from "wouter";
 
 export default function Home() {
   return (
@@ -50,7 +43,7 @@ export default function Home() {
               <div className="absolute inset-0 z-0">
                 <img 
                   src={heroImage} 
-                  alt="Woman working at desk" 
+                  alt="Modern office building" 
                   className="w-full h-full object-cover opacity-60"
                 />
                 <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
@@ -62,26 +55,30 @@ export default function Home() {
                 {/* Left Side: Text Content */}
                 <div className="space-y-8 max-w-2xl animate-in slide-in-from-left-4 duration-700">
                   <span className="text-gray-300 font-medium tracking-wide">
-                    Growth-Sparking Community
+                    Leading Commercial Real Estate Consultants
                   </span>
                   
-                  <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-[1.1] tracking-tight">
-                    Connect,<br/>
-                    Collaborate,<br/>
-                    Grow Together
+                  <h1 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-white leading-[1.1] tracking-tight">
+                    Premium Commercial<br/>
+                    Real Estate Solutions<br/>
+                    in Indore
                   </h1>
                   
                   <p className="text-lg text-gray-300 max-w-md leading-relaxed">
-                    More than desks and Wi-Fi—our space unites innovators and freelancers to collaborate and grow.
+                    Helping businesses find the right commercial space through experience, insight, and trusted partnerships.
                   </p>
                   
                   <div className="flex flex-wrap items-center gap-4 pt-4">
-                    <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-14 px-8 rounded-full transition-all border-none">
-                      Book now
-                    </Button>
-                    <Button size="lg" variant="outline" className="bg-[#1c1f24] hover:bg-[#2a2e35] text-white border-none h-14 px-8 rounded-full font-bold transition-all">
-                      Read more
-                    </Button>
+                    <Link href="/services">
+                      <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-14 px-8 rounded-full transition-all border-none">
+                        Explore Services
+                      </Button>
+                    </Link>
+                    <Link href="/contact">
+                      <Button size="lg" variant="outline" className="bg-[#1c1f24] hover:bg-[#2a2e35] text-white border-none h-14 px-8 rounded-full font-bold transition-all">
+                        Contact Us
+                      </Button>
+                    </Link>
                   </div>
                 </div>
 
@@ -109,7 +106,7 @@ export default function Home() {
                         <div className="w-5 h-5 rounded-full bg-[#009e4d] flex items-center justify-center">
                             <Plus className="w-3 h-3 text-white" />
                         </div>
-                        <span className="text-xs font-bold text-foreground">Collaborate and grow</span>
+                        <span className="text-xs font-bold text-foreground">7,000+ Properties</span>
                     </div>
                 </div>
                 
@@ -122,8 +119,8 @@ export default function Home() {
                          </div>
                     </div>
                     <div className="text-right">
-                        <span className="block font-bold text-xl text-foreground">100+</span>
-                        <span className="text-xs text-muted-foreground font-medium">People Join</span>
+                        <span className="block font-bold text-xl text-foreground">20+ Years</span>
+                        <span className="text-xs text-muted-foreground font-medium">Of Experience</span>
                     </div>
                 </div>
             </div>
@@ -136,7 +133,7 @@ export default function Home() {
                         <div className="w-5 h-5 rounded-full bg-[#009e4d] flex items-center justify-center">
                             <Plus className="w-3 h-3 text-white" />
                         </div>
-                        <span className="text-xs font-bold text-foreground">Collaborate and grow</span>
+                        <span className="text-xs font-bold text-foreground">7,000+ Properties</span>
                     </div>
                 </div>
                  <div className="flex items-center justify-between px-2">
@@ -148,8 +145,8 @@ export default function Home() {
                          </div>
                     </div>
                     <div className="text-right">
-                        <span className="block font-bold text-xl text-foreground">100+</span>
-                        <span className="text-xs text-muted-foreground font-medium">People Join</span>
+                        <span className="block font-bold text-xl text-foreground">20+ Years</span>
+                        <span className="text-xs text-muted-foreground font-medium">Of Experience</span>
                     </div>
                 </div>
             </div>
@@ -162,10 +159,10 @@ export default function Home() {
           <div className="container mx-auto px-4 md:px-6">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-8 text-center divide-x divide-gray-100">
               {[
-                { label: "Satisfied Customers", value: "90%" },
-                { label: "Active Coworking", value: "320+" },
-                { label: "Workspaces Lights", value: "15+" },
-                { label: "Happy Community", value: "680%" }
+                { label: "Experience", value: "20+" },
+                { label: "Properties Handled", value: "7,000+" },
+                { label: "Builder Network", value: "Strong" },
+                { label: "Client Focused", value: "100%" }
               ].map((stat, i) => (
                 <div key={i} className="p-4">
                   <h3 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-2">{stat.value}</h3>
@@ -193,7 +190,7 @@ export default function Home() {
                           <Users className="w-6 h-6" />
                        </div>
                     </div>
-                    <div className="absolute -top-4 left-0 text-xs font-bold text-gray-500 bg-white px-2 py-1 rounded shadow-sm opacity-0">Community-Driven</div>
+                    <div className="absolute -top-4 left-0 text-xs font-bold text-gray-500 bg-white px-2 py-1 rounded shadow-sm opacity-0">Consultancy</div>
                  </div>
 
                  {/* Right Image (Standing Group) */}
@@ -212,21 +209,23 @@ export default function Home() {
               {/* Content */}
               <div className="space-y-8 pl-0 lg:pl-8">
                  <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 text-sm font-bold text-gray-600 bg-transparent">
-                    About us
+                    About Officespaceindore
                  </div>
                  
                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-heading font-bold text-foreground leading-[1.1] tracking-tight">
-                    At Brixspace, we build great things through connections.
+                    Trusted Experts in Commercial Real Estate.
                  </h2>
                  
                  <p className="text-lg text-gray-500 leading-relaxed max-w-lg">
-                    We're not just about desks and Wi-Fi—we're about people. Every "brick" in Brixspace is a person, a story, a big dream.
+                    Founded by Yogesh Vaishnav, Officespaceindore is a leading B2B consultancy with over 20 years of expertise. We serve corporates, startups, MSMEs, and investors by finding the perfect property solutions.
                  </p>
                  
                  <div className="flex items-center gap-6 pt-2">
-                    <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-14 px-8 rounded-full shadow-lg shadow-primary/20 transition-all border-none">
-                       Get Started
-                    </Button>
+                    <Link href="/about">
+                       <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-14 px-8 rounded-full shadow-lg shadow-primary/20 transition-all border-none">
+                          Read Our Story
+                       </Button>
+                    </Link>
                     
                     <button className="w-14 h-14 rounded-full bg-[#1c4d2e] hover:bg-[#153a22] flex items-center justify-center shadow-lg transition-transform hover:scale-110 group border-none">
                        <Play className="w-5 h-5 text-white fill-white ml-1" />
@@ -242,27 +241,30 @@ export default function Home() {
           <div className="container mx-auto px-4 md:px-6">
             <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
                <div className="max-w-xl">
-                  <span className="text-primary font-bold tracking-wider text-sm uppercase mb-2 block">Space Options</span>
+                  <span className="text-primary font-bold tracking-wider text-sm uppercase mb-2 block">Our Core Services</span>
                   <h2 className="text-4xl font-heading font-bold text-foreground">
-                     Brixspace has the ideal spot for you, solo or with a team.
+                     Strategic solutions for every business need.
                   </h2>
                </div>
-               <Button variant="outline" className="rounded-full px-6 border-2 font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">
-                  See All
-               </Button>
+               <Link href="/services">
+                  <Button variant="outline" className="rounded-full px-6 border-2 font-bold hover:bg-primary hover:text-white hover:border-primary transition-all">
+                     View All Services
+                  </Button>
+               </Link>
             </div>
 
             <div className="grid md:grid-cols-3 gap-8">
                {[
-                  { title: "Hot Desks", price: "$29/day", image: hotDesk, desc: "Flexible seating in open area" },
-                  { title: "Dedicated Desk", price: "$350/mo", image: dedicatedDesk, desc: "Your own fixed desk with storage" },
-                  { title: "Private Office", price: "$850/mo", image: privateOffice, desc: "Enclosed office for your team" }
+                  { title: "Office Leasing", price: "Custom Solutions", image: heroImage, desc: "Fully furnished & bare shell offices in prime hubs.", icon: Briefcase },
+                  { title: "IT & Corporate Parks", price: "Premium Spaces", image: serviceItPark, desc: "Modern campuses with top-tier infrastructure.", icon: Building },
+                  { title: "Retail & Showrooms", price: "High Footfall", image: serviceRetail, desc: "Strategically located spaces for brands.", icon: ShoppingBag }
                ].map((item, i) => (
                   <Card key={i} className="group overflow-hidden border-none shadow-lg rounded-3xl bg-white hover:shadow-2xl transition-all duration-300">
                      <div className="relative h-64 overflow-hidden">
                         <img src={item.image} alt={item.title} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
-                        <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-xs font-bold text-foreground">
-                           Available Now
+                        <div className="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-lg text-xs font-bold text-foreground flex items-center gap-1">
+                           <item.icon className="w-3 h-3 text-[#009e4d]" />
+                           Available
                         </div>
                      </div>
                      <div className="p-8">
@@ -272,10 +274,12 @@ export default function Home() {
                         <p className="text-muted-foreground mb-6 h-12">{item.desc}</p>
                         
                         <div className="flex items-center justify-between border-t border-gray-100 pt-6">
-                           <span className="text-xl font-bold text-primary">{item.price}</span>
-                           <Button size="sm" className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 shadow-lg shadow-primary/20">
-                              Book Now
-                           </Button>
+                           <span className="text-sm font-bold text-primary">{item.price}</span>
+                           <Link href="/services">
+                              <Button size="sm" className="bg-primary hover:bg-primary/90 text-white rounded-full px-6 shadow-lg shadow-primary/20">
+                                 Details
+                              </Button>
+                           </Link>
                         </div>
                      </div>
                   </Card>
@@ -287,28 +291,28 @@ export default function Home() {
         {/* ATMOSPHERE SECTION - Full Width with Parallax feel */}
         <section className="py-24 bg-white overflow-hidden">
            <div className="container mx-auto px-4 md:px-6 mb-12 text-center max-w-3xl">
-              <span className="text-primary font-bold tracking-wider text-sm uppercase mb-3 block">Our Vibes</span>
+              <span className="text-primary font-bold tracking-wider text-sm uppercase mb-3 block">Gallery</span>
               <h2 className="text-4xl font-heading font-bold text-foreground">
-                 Every corner of Brixspace energizes and inspires you.
+                 Explore our diverse portfolio of premium properties.
               </h2>
            </div>
            
            <div className="flex gap-4 overflow-hidden hover:overflow-x-auto pb-4 snap-x">
                {/* Just a horizontal scroll strip of images to match the screenshot vibe */}
                <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group ml-4 md:ml-20">
-                  <img src={avatar2} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <img src={serviceWarehouse} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                   <div className="absolute inset-0 bg-black/40 flex items-end p-6">
-                     <span className="text-white font-bold">Cozy Lounge Areas</span>
+                     <span className="text-white font-bold">Industrial & Warehousing</span>
                   </div>
                </div>
                <div className="min-w-[300px] md:min-w-[500px] h-[300px] rounded-2xl overflow-hidden relative group">
                   <img src={heroImage} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                </div>
                <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group">
-                  <img src={meetingRoom} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <img src={aboutMeeting} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                </div>
                <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group mr-4 md:mr-20">
-                  <img src={loungeArea} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
+                  <img src={locationDesk} className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500" />
                </div>
            </div>
         </section>
@@ -321,14 +325,14 @@ export default function Home() {
               <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
                  <div className="max-w-3xl">
                     <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-700 text-sm font-bold text-gray-300 mb-6">
-                       Our Location
+                       Market Presence
                     </div>
                     <h2 className="text-4xl md:text-5xl font-heading font-bold leading-tight">
-                       Your Next Great Idea Starts at<br/>the Right Location
+                       Strategically Located Across<br/>Indore's Key Business Hubs
                     </h2>
                  </div>
                  <p className="text-gray-400 max-w-xs text-sm leading-relaxed mb-2">
-                    Brixspace connects coffee shops, transport hubs, and communities.
+                    We cover all major commercial corridors in Indore.
                  </p>
               </div>
 
@@ -336,11 +340,11 @@ export default function Home() {
                  {/* Left Column: Location List */}
                  <div className="space-y-8">
                     {[
-                       { id: "01", name: "The Pulse - Downtown City Core", desc: "Perfect for startups, consultants, and deal-makers." },
-                       { id: "02", name: "The Calm - Eastside Retreat", desc: "Best for freelancers, writers, and remote workers." },
-                       { id: "03", name: "The Spark - West End Creative Zone", desc: "Expect murals, playlists, and community vibes." },
-                       { id: "04", name: "The Flow - West End Riverside Offices", desc: "Balance productivity and peace in one space." },
-                       { id: "05", name: "The Code - Northside Tech Valley", desc: "Made for devs, SaaS founders, and digital nomads." }
+                       { id: "01", name: "Downtown City Core", desc: "Prime for corporate headquarters and finance." },
+                       { id: "02", name: "IT Park & Super Corridor", desc: "The tech hub for startups and MNCs." },
+                       { id: "03", name: "Vijay Nagar & AB Road", desc: "High-street retail and premium offices." },
+                       { id: "04", name: "Industrial Area (Pithampur)", desc: "Manufacturing and warehousing zones." },
+                       { id: "05", name: "Residential Zones", desc: "Affordable housing projects via Sastamakan." }
                     ].map((loc, i) => (
                        <div key={i} className="group flex items-center justify-between py-2 cursor-pointer border-b border-transparent hover:border-gray-800 transition-all">
                           <div className="flex items-start gap-6">
@@ -363,9 +367,9 @@ export default function Home() {
                     <div className="relative h-full rounded-[2rem] overflow-hidden group">
                        <img src={locationGroup} alt="Community" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
                        <div className="absolute bottom-4 left-4 bg-transparent flex items-center gap-2">
-                           <span className="text-xs font-bold text-white drop-shadow-md">Community-Driven</span>
+                           <span className="text-xs font-bold text-white drop-shadow-md">Verified</span>
                            <div className="w-8 h-8 bg-[#009e4d] rounded-lg flex items-center justify-center">
-                              <Users className="w-4 h-4 text-white" />
+                              <Check className="w-4 h-4 text-white" />
                            </div>
                        </div>
                     </div>
@@ -379,7 +383,7 @@ export default function Home() {
                               <div className="w-8 h-8 bg-[#009e4d] rounded-lg flex items-center justify-center">
                                  <Users className="w-4 h-4 text-white" />
                               </div>
-                              <span className="text-xs font-bold text-white drop-shadow-md">Community-Driven</span>
+                              <span className="text-xs font-bold text-white drop-shadow-md">Network</span>
                           </div>
                        </div>
                        
@@ -393,7 +397,7 @@ export default function Home() {
            </div>
         </section>
 
-        {/* COMMUNITY/VISION SECTION */}
+        {/* WHY CHOOSE US SECTION */}
         <section className="py-24 bg-white">
            <div className="container mx-auto px-4 md:px-6 mb-16">
                <div className="flex flex-col lg:flex-row justify-between items-end gap-8">
@@ -402,11 +406,11 @@ export default function Home() {
                            Why choose us
                        </div>
                        <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight">
-                           Where Visionaries Come to<br/>Work, Together.
+                           Why Businesses Trust<br/>Officespaceindore.
                        </h2>
                    </div>
                    <p className="text-gray-500 max-w-sm text-sm leading-relaxed mb-2 text-right lg:text-left">
-                       Here's why entrepreneurs, freelancers, and remote teams choose us as their growth hub:
+                       We provide end-to-end support for all your commercial property needs:
                    </p>
                </div>
            </div>
@@ -414,12 +418,12 @@ export default function Home() {
            <div className="container mx-auto px-4 md:px-6">
                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {[
-                     { icon: Diamond, title: "Built for Real Productivity", image: choose1 },
-                     { icon: Star, title: "Flexible Plans for Every Stage", image: choose2 },
-                     { icon: Lightbulb, title: "Vibrant Collaborative Culture", image: choose3 },
-                     { icon: MapPin, title: "Locations That Work for You", image: choose4 },
-                     { icon: Target, title: "Amenities That Go Beyond", image: choose5 },
-                     { icon: Wallet, title: "Memberships That Evolve", image: choose6 },
+                     { icon: Diamond, title: "20+ Years Proven Expertise", image: gallery1 },
+                     { icon: Star, title: "7,000+ Properties Handled", image: gallery2 },
+                     { icon: Lightbulb, title: "Strong Developer Network", image: gallery3 },
+                     { icon: MapPin, title: "Transparent Transactions", image: gallery4 },
+                     { icon: Target, title: "Market Feasibility Analysis", image: gallery5 },
+                     { icon: Wallet, title: "End-to-End Support", image: gallery1 },
                   ].map((benefit, i) => (
                      <div key={i} className="group relative h-80 rounded-[2rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
                         {/* Background Image */}
@@ -444,45 +448,21 @@ export default function Home() {
            </div>
         </section>
 
-        {/* GALLERY SECTION */}
-        <section className="py-24 bg-white overflow-hidden">
-           <div className="container mx-auto px-4 md:px-6 mb-12 text-center">
-              <h2 className="text-4xl font-heading font-bold text-foreground">
-                 Take a look at our vibrant and dynamic workspaces.
-              </h2>
-           </div>
-           
-           <div className="w-full px-4">
-               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-                  {[gallery1, gallery2, gallery3, gallery4, gallery5].map((img, i) => (
-                      <div key={i} className="h-[320px] rounded-[2rem] overflow-hidden group relative">
-                          <img 
-                            src={img} 
-                            alt={`Workspace Gallery ${i+1}`} 
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
-                          />
-                          <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
-                      </div>
-                  ))}
-               </div>
-           </div>
-        </section>
-
-        {/* TESTIMONIALS SECTION (NEW) */}
+        {/* TESTIMONIALS SECTION */}
         <section className="py-24 bg-white">
            <div className="container mx-auto px-4 md:px-6">
                {/* Header */}
                <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
                    <div className="max-w-3xl">
                        <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 text-sm font-bold text-gray-600 bg-transparent mb-6">
-                           Testimonials
+                           Client Success
                        </div>
                        <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight">
-                           Every corner of Brixspace energizes<br/>and inspires you.
+                           Driving growth for businesses<br/>across Indore.
                        </h2>
                    </div>
                    <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-12 px-8 rounded-full shadow-lg shadow-primary/20 transition-all border-none">
-                       See more
+                       See All Stories
                    </Button>
                </div>
 
@@ -490,7 +470,7 @@ export default function Home() {
                <div className="grid lg:grid-cols-3 gap-8">
                    {/* Large Video Card */}
                    <div className="relative rounded-[2.5rem] overflow-hidden min-h-[400px] group shadow-xl">
-                       <img src={testimonialVideo} alt="Community" className="w-full h-full object-cover" />
+                       <img src={testimonialVideo} alt="Client Success" className="w-full h-full object-cover" />
                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
                        
                        <div className="absolute top-8 left-8">
@@ -500,7 +480,7 @@ export default function Home() {
                        </div>
                        
                        <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-                           <span className="text-white font-bold text-lg drop-shadow-md">Community-Driven</span>
+                           <span className="text-white font-bold text-lg drop-shadow-md">Client Success</span>
                            <div className="w-12 h-12 bg-[#009e4d] rounded-xl flex items-center justify-center shadow-lg text-white">
                               <Users className="w-6 h-6" />
                            </div>
@@ -516,18 +496,18 @@ export default function Home() {
                                ))}
                            </div>
                            <p className="text-gray-500 text-lg leading-relaxed mb-8">
-                               I found more than a workspace—I found a community. It feels like a second home for my team.
+                               Officespaceindore helped us find the perfect IT park space that matches our global standards. Their market insight is unmatched.
                            </p>
                        </div>
                        
                        <div className="flex items-center gap-4 relative z-10">
                            <Avatar className="w-12 h-12">
                                <AvatarImage src={avatarDaniel} />
-                               <AvatarFallback>DR</AvatarFallback>
+                               <AvatarFallback>RM</AvatarFallback>
                            </Avatar>
                            <div>
-                               <h4 className="font-bold text-foreground">Daniel R.</h4>
-                               <p className="text-sm text-gray-500">Marketing Consultant</p>
+                               <h4 className="font-bold text-foreground">Rahul M.</h4>
+                               <p className="text-sm text-gray-500">Tech Startup Founder</p>
                            </div>
                        </div>
                        
@@ -543,18 +523,18 @@ export default function Home() {
                                ))}
                            </div>
                            <p className="text-gray-500 text-lg leading-relaxed mb-8">
-                               As a freelancer, I need flexibility. Brixspace gives me that, with great coffee and even better vibes
+                               Professional, transparent, and quick. They understood our retail expansion needs perfectly. Highly recommended.
                            </p>
                        </div>
                        
                        <div className="flex items-center gap-4 relative z-10">
                            <Avatar className="w-12 h-12">
                                <AvatarImage src={avatarLina} />
-                               <AvatarFallback>LK</AvatarFallback>
+                               <AvatarFallback>PJ</AvatarFallback>
                            </Avatar>
                            <div>
-                               <h4 className="font-bold text-foreground">Lina K.</h4>
-                               <p className="text-sm text-gray-500">UX Designer</p>
+                               <h4 className="font-bold text-foreground">Priya J.</h4>
+                               <p className="text-sm text-gray-500">Retail Brand Manager</p>
                            </div>
                        </div>
 
@@ -570,18 +550,22 @@ export default function Home() {
               <div className="bg-white rounded-[3rem] p-12 md:p-20 shadow-2xl text-center relative overflow-hidden">
                  <div className="relative z-10 max-w-2xl mx-auto space-y-8">
                     <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight">
-                       Ready to Work Where You Belong?
+                       Let’s Find the Right Space for Your Business
                     </h2>
                     <p className="text-lg text-muted-foreground">
-                       Join thousands of creators and entrepreneurs who have found their productive home at Brixspace.
+                       Whether you’re expanding, relocating, or investing — our experts guide you every step of the way.
                     </p>
                     <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                       <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 rounded-full shadow-xl shadow-primary/20">
-                          Get Started Today
-                       </Button>
-                       <Button size="lg" variant="outline" className="h-14 px-10 rounded-full font-bold border-2">
-                          Schedule a Tour
-                       </Button>
+                       <Link href="/contact">
+                          <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 rounded-full shadow-xl shadow-primary/20">
+                             Call Us Today
+                          </Button>
+                       </Link>
+                       <Link href="/services">
+                          <Button size="lg" variant="outline" className="h-14 px-10 rounded-full font-bold border-2">
+                             View Services
+                          </Button>
+                       </Link>
                     </div>
                  </div>
                  
