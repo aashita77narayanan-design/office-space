@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar } from "lucide-react";
-import heroImage from "@/assets/images/hero-coworking.jpg";
+import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus } from "lucide-react";
+import heroImage from "@/assets/images/hero-new.jpg";
+import cardCollab from "@/assets/images/card-collab.jpg";
 import meetingRoom from "@/assets/images/meeting-room.jpg";
 import hotDesk from "@/assets/images/hot-desk.jpg";
 import dedicatedDesk from "@/assets/images/dedicated-desk.jpg";
@@ -16,75 +17,129 @@ import avatar2 from "@/assets/images/avatar-2.jpg";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col font-sans">
+    <div className="min-h-screen flex flex-col font-sans bg-white">
       <Navbar />
       
       <main className="flex-1">
         {/* HERO SECTION */}
-        <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden bg-gray-50">
-          <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div className="space-y-8 animate-in slide-in-from-left-4 duration-700">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-green-100 text-primary text-xs font-bold tracking-wide uppercase">
-                  <span className="w-2 h-2 rounded-full bg-primary animate-pulse"/>
-                  Coworking Community
-                </div>
-                
-                <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-foreground leading-[1.1] tracking-tight">
-                  Connect,<br/>
-                  Collaborate,<br/>
-                  <span className="text-primary">Grow Together</span>
-                </h1>
-                
-                <p className="text-lg text-muted-foreground max-w-md leading-relaxed">
-                  Brixspace creates the ideal environment for professionals to thrive. 
-                  Join a community of innovators and creators.
-                </p>
-                
-                <div className="flex items-center gap-4 pt-4">
-                  <Button size="lg" className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-8 rounded-full shadow-xl shadow-primary/20 hover:-translate-y-1 transition-all">
-                    Book Tour
-                  </Button>
-                  
-                  <div className="flex items-center gap-3 group cursor-pointer">
-                    <div className="w-14 h-14 rounded-full bg-white border border-gray-100 shadow-lg flex items-center justify-center group-hover:scale-110 transition-transform text-primary">
-                      <Play className="w-5 h-5 fill-current ml-1" />
-                    </div>
-                    <span className="font-bold text-foreground group-hover:text-primary transition-colors">
-                      Watch Video
-                    </span>
-                  </div>
-                </div>
+        <section className="relative pt-28 pb-12 lg:pt-32 lg:pb-16 px-4 md:px-6">
+          <div className="container mx-auto relative">
+            
+            {/* Main Hero Container with specialized border radius */}
+            <div className="relative w-full rounded-[2.5rem] lg:rounded-br-[8rem] overflow-hidden bg-gray-900 min-h-[600px] lg:h-[750px] flex items-center">
+              
+              {/* Background Image with Overlay */}
+              <div className="absolute inset-0 z-0">
+                <img 
+                  src={heroImage} 
+                  alt="Woman working at desk" 
+                  className="w-full h-full object-cover opacity-60"
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/40 to-transparent" />
               </div>
 
-              {/* Hero Image Composition */}
-              <div className="relative animate-in slide-in-from-right-4 duration-1000 delay-200">
-                 {/* Main Image Masked */}
-                 <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white bg-gray-200 aspect-[4/3] rotate-2 hover:rotate-0 transition-all duration-700 ease-out">
-                    <img 
-                      src={heroImage} 
-                      alt="Coworking Space" 
-                      className="w-full h-full object-cover"
-                    />
-                    
-                    {/* Floating Overlay Card */}
-                    <div className="absolute bottom-8 right-8 bg-white/95 backdrop-blur-sm p-4 rounded-2xl shadow-xl flex items-center gap-4 max-w-xs animate-in fade-in zoom-in duration-500 delay-1000">
-                       <div className="flex -space-x-3">
+              {/* Content Grid */}
+              <div className="relative z-10 grid lg:grid-cols-2 w-full h-full p-8 md:p-16 lg:p-20 items-center">
+                
+                {/* Left Side: Text Content */}
+                <div className="space-y-8 max-w-2xl animate-in slide-in-from-left-4 duration-700">
+                  <span className="text-gray-300 font-medium tracking-wide">
+                    Growth-Sparking Community
+                  </span>
+                  
+                  <h1 className="text-5xl md:text-6xl lg:text-7xl font-heading font-bold text-white leading-[1.1] tracking-tight">
+                    Connect,<br/>
+                    Collaborate,<br/>
+                    Grow Together
+                  </h1>
+                  
+                  <p className="text-lg text-gray-300 max-w-md leading-relaxed">
+                    More than desks and Wi-Fi—our space unites innovators and freelancers to collaborate and grow.
+                  </p>
+                  
+                  <div className="flex flex-wrap items-center gap-4 pt-4">
+                    <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-14 px-8 rounded-full transition-all border-none">
+                      Book now
+                    </Button>
+                    <Button size="lg" variant="outline" className="bg-[#1c1f24] hover:bg-[#2a2e35] text-white border-none h-14 px-8 rounded-full font-bold transition-all">
+                      Read more
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Right Side: Play Button & Floating Card */}
+                <div className="relative h-full flex flex-col justify-center lg:items-end">
+                  
+                  {/* Play Button - Centered mostly */}
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 lg:translate-x-0 lg:left-auto lg:right-1/3">
+                    <button className="w-20 h-20 rounded-full bg-[#ff5722] flex items-center justify-center shadow-2xl hover:scale-110 transition-transform group">
+                      <Play className="w-8 h-8 text-white fill-white ml-1 group-hover:scale-110 transition-transform" />
+                    </button>
+                  </div>
+
+                </div>
+              </div>
+              
+              {/* Floating White Card - Positioned at bottom right to create the "cutout" effect */}
+              {/* Note: In CSS layout, doing a true "cutout" where the text wraps is hard. 
+                  We simulate it by placing the card on top, and ensuring the background image container
+                  has a large border-radius at the bottom right to visually "give way" to this card.
+              */}
+            </div>
+
+            {/* The White Card Component - Positioned absolute to overlap the bottom right corner */}
+            <div className="hidden lg:block absolute bottom-0 right-0 z-20 w-[420px] bg-white rounded-[2.5rem] p-4 shadow-xl translate-y-12 mr-4 lg:mr-0 animate-in slide-in-from-right-8 duration-1000 delay-300">
+                <div className="relative rounded-2xl overflow-hidden mb-4 h-48">
+                    <img src={cardCollab} className="w-full h-full object-cover" alt="Collaboration" />
+                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-sm">
+                        <div className="w-5 h-5 rounded-full bg-[#009e4d] flex items-center justify-center">
+                            <Plus className="w-3 h-3 text-white" />
+                        </div>
+                        <span className="text-xs font-bold text-foreground">Collaborate and grow</span>
+                    </div>
+                </div>
+                
+                <div className="flex items-center justify-between px-2 pb-2">
+                    <div className="flex -space-x-3">
                          <Avatar className="border-2 border-white w-10 h-10"><AvatarImage src={avatar1} /></Avatar>
                          <Avatar className="border-2 border-white w-10 h-10"><AvatarImage src={avatar2} /></Avatar>
-                         <div className="w-10 h-10 rounded-full bg-gray-100 border-2 border-white flex items-center justify-center text-xs font-bold text-gray-600">+100</div>
-                       </div>
-                       <div className="text-sm">
-                          <p className="font-bold text-foreground">100+ People</p>
-                          <p className="text-muted-foreground text-xs">Joined Daily</p>
-                       </div>
+                         <div className="w-10 h-10 rounded-full bg-[#009e4d] border-2 border-white flex items-center justify-center text-white">
+                            <Plus className="w-4 h-4" />
+                         </div>
                     </div>
-                 </div>
-                 
-                 {/* Decorative background circle */}
-                 <div className="absolute -z-10 top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-gradient-to-tr from-green-50 to-transparent rounded-full blur-3xl opacity-60" />
-              </div>
+                    <div className="text-right">
+                        <span className="block font-bold text-xl text-foreground">100+</span>
+                        <span className="text-xs text-muted-foreground font-medium">People Join</span>
+                    </div>
+                </div>
             </div>
+
+            {/* Mobile Version of the Card (positioned normally below hero) */}
+            <div className="lg:hidden mt-4 w-full bg-white rounded-[2rem] p-4 shadow-xl">
+                 <div className="relative rounded-2xl overflow-hidden mb-4 h-48">
+                    <img src={cardCollab} className="w-full h-full object-cover" alt="Collaboration" />
+                    <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-4 py-2 rounded-full flex items-center gap-2 shadow-sm">
+                        <div className="w-5 h-5 rounded-full bg-[#009e4d] flex items-center justify-center">
+                            <Plus className="w-3 h-3 text-white" />
+                        </div>
+                        <span className="text-xs font-bold text-foreground">Collaborate and grow</span>
+                    </div>
+                </div>
+                 <div className="flex items-center justify-between px-2">
+                    <div className="flex -space-x-3">
+                         <Avatar className="border-2 border-white w-10 h-10"><AvatarImage src={avatar1} /></Avatar>
+                         <Avatar className="border-2 border-white w-10 h-10"><AvatarImage src={avatar2} /></Avatar>
+                         <div className="w-10 h-10 rounded-full bg-[#009e4d] border-2 border-white flex items-center justify-center text-white">
+                            <Plus className="w-4 h-4" />
+                         </div>
+                    </div>
+                    <div className="text-right">
+                        <span className="block font-bold text-xl text-foreground">100+</span>
+                        <span className="text-xs text-muted-foreground font-medium">People Join</span>
+                    </div>
+                </div>
+            </div>
+
           </div>
         </section>
 
@@ -96,7 +151,7 @@ export default function Home() {
                 { label: "Satisfied Customers", value: "90%" },
                 { label: "Active Coworking", value: "320+" },
                 { label: "Workspaces Lights", value: "15+" },
-                { label: "Happy Community", value: "680%" } // Copied from screenshot, presumably 680+
+                { label: "Happy Community", value: "680%" }
               ].map((stat, i) => (
                 <div key={i} className="p-4">
                   <h3 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-2">{stat.value}</h3>
