@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus, Diamond, Star, Lightbulb, Target, Wallet } from "lucide-react";
+import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus, Diamond, Star, Lightbulb, Target, Wallet, Quote } from "lucide-react";
 import heroImage from "@/assets/images/hero-new.jpg";
 import cardCollab from "@/assets/images/card-collab.jpg";
 import meetingRoom from "@/assets/images/meeting-room.jpg";
@@ -27,6 +27,9 @@ import gallery2 from "@/assets/images/gallery-2.jpg";
 import gallery3 from "@/assets/images/gallery-3.jpg";
 import gallery4 from "@/assets/images/gallery-4.jpg";
 import gallery5 from "@/assets/images/gallery-5.jpg";
+import testimonialVideo from "@/assets/images/testimonial-video.jpg";
+import avatarDaniel from "@/assets/images/avatar-daniel.jpg";
+import avatarLina from "@/assets/images/avatar-lina.jpg";
 import avatar1 from "@/assets/images/avatar-1.jpg";
 import avatar2 from "@/assets/images/avatar-2.jpg";
 
@@ -441,7 +444,7 @@ export default function Home() {
            </div>
         </section>
 
-        {/* GALLERY SECTION (NEW) */}
+        {/* GALLERY SECTION */}
         <section className="py-24 bg-white overflow-hidden">
            <div className="container mx-auto px-4 md:px-6 mb-12 text-center">
               <h2 className="text-4xl font-heading font-bold text-foreground">
@@ -461,6 +464,102 @@ export default function Home() {
                           <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
                       </div>
                   ))}
+               </div>
+           </div>
+        </section>
+
+        {/* TESTIMONIALS SECTION (NEW) */}
+        <section className="py-24 bg-white">
+           <div className="container mx-auto px-4 md:px-6">
+               {/* Header */}
+               <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
+                   <div className="max-w-3xl">
+                       <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 text-sm font-bold text-gray-600 bg-transparent mb-6">
+                           Testimonials
+                       </div>
+                       <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight">
+                           Every corner of Brixspace energizes<br/>and inspires you.
+                       </h2>
+                   </div>
+                   <Button size="lg" className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-12 px-8 rounded-full shadow-lg shadow-primary/20 transition-all border-none">
+                       See more
+                   </Button>
+               </div>
+
+               {/* Grid */}
+               <div className="grid lg:grid-cols-3 gap-8">
+                   {/* Large Video Card */}
+                   <div className="relative rounded-[2.5rem] overflow-hidden min-h-[400px] group shadow-xl">
+                       <img src={testimonialVideo} alt="Community" className="w-full h-full object-cover" />
+                       <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+                       
+                       <div className="absolute top-8 left-8">
+                            <button className="w-16 h-16 rounded-full bg-[#ff5722] flex items-center justify-center shadow-xl hover:scale-110 transition-transform group border-4 border-white/20">
+                                <Play className="w-6 h-6 text-white fill-white ml-1" />
+                            </button>
+                       </div>
+                       
+                       <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                           <span className="text-white font-bold text-lg drop-shadow-md">Community-Driven</span>
+                           <div className="w-12 h-12 bg-[#009e4d] rounded-xl flex items-center justify-center shadow-lg text-white">
+                              <Users className="w-6 h-6" />
+                           </div>
+                       </div>
+                   </div>
+
+                   {/* Testimonial 1 */}
+                   <div className="bg-gray-50 rounded-[2.5rem] p-8 flex flex-col justify-between relative group hover:shadow-lg transition-shadow">
+                       <div>
+                           <div className="flex gap-1 mb-6">
+                               {[1,2,3,4,5].map(star => (
+                                   <Star key={star} className="w-5 h-5 fill-[#ff914d] text-[#ff914d]" />
+                               ))}
+                           </div>
+                           <p className="text-gray-500 text-lg leading-relaxed mb-8">
+                               I found more than a workspace—I found a community. It feels like a second home for my team.
+                           </p>
+                       </div>
+                       
+                       <div className="flex items-center gap-4 relative z-10">
+                           <Avatar className="w-12 h-12">
+                               <AvatarImage src={avatarDaniel} />
+                               <AvatarFallback>DR</AvatarFallback>
+                           </Avatar>
+                           <div>
+                               <h4 className="font-bold text-foreground">Daniel R.</h4>
+                               <p className="text-sm text-gray-500">Marketing Consultant</p>
+                           </div>
+                       </div>
+                       
+                       <Quote className="absolute bottom-8 right-8 w-16 h-16 text-gray-200 fill-gray-200 rotate-180 z-0" />
+                   </div>
+
+                   {/* Testimonial 2 */}
+                   <div className="bg-gray-50 rounded-[2.5rem] p-8 flex flex-col justify-between relative group hover:shadow-lg transition-shadow">
+                       <div>
+                           <div className="flex gap-1 mb-6">
+                               {[1,2,3,4,5].map(star => (
+                                   <Star key={star} className="w-5 h-5 fill-[#ff914d] text-[#ff914d]" />
+                               ))}
+                           </div>
+                           <p className="text-gray-500 text-lg leading-relaxed mb-8">
+                               As a freelancer, I need flexibility. Brixspace gives me that, with great coffee and even better vibes
+                           </p>
+                       </div>
+                       
+                       <div className="flex items-center gap-4 relative z-10">
+                           <Avatar className="w-12 h-12">
+                               <AvatarImage src={avatarLina} />
+                               <AvatarFallback>LK</AvatarFallback>
+                           </Avatar>
+                           <div>
+                               <h4 className="font-bold text-foreground">Lina K.</h4>
+                               <p className="text-sm text-gray-500">UX Designer</p>
+                           </div>
+                       </div>
+
+                       <Quote className="absolute bottom-8 right-8 w-16 h-16 text-gray-200 fill-gray-200 rotate-180 z-0" />
+                   </div>
                </div>
            </div>
         </section>
