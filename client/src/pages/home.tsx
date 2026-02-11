@@ -14,6 +14,8 @@ import privateOffice from "@/assets/images/private-office.jpg";
 import loungeArea from "@/assets/images/lounge-area.jpg";
 import aboutMeeting from "@/assets/images/about-meeting.jpg";
 import aboutStanding from "@/assets/images/about-standing.jpg";
+import locationGroup from "@/assets/images/location-group.jpg";
+import locationDesk from "@/assets/images/location-desk.jpg";
 import avatar1 from "@/assets/images/avatar-1.jpg";
 import avatar2 from "@/assets/images/avatar-2.jpg";
 
@@ -298,42 +300,80 @@ export default function Home() {
         </section>
 
         {/* LOCATIONS SECTION - Dark Theme */}
-        <section className="py-24 bg-[#1A1D21] text-white relative overflow-hidden">
+        <section className="py-24 bg-[#0a0a0a] text-white relative overflow-hidden font-sans">
            <div className="container mx-auto px-4 md:px-6 relative z-10">
-              <div className="grid lg:grid-cols-2 gap-16">
-                 <div>
-                    <span className="text-gray-400 font-bold tracking-wider text-sm uppercase mb-4 block">Our Locations</span>
-                    <h2 className="text-4xl md:text-5xl font-heading font-bold mb-12 leading-tight">
-                       Your Next Great Idea Starts at the Right Location
-                    </h2>
-
-                    <div className="space-y-6">
-                       {[
-                          { name: "The Pulse - Downtown City Core", active: true },
-                          { name: "The Calm - Eastside Retreat", active: false },
-                          { name: "The Spark - West End Creative Zone", active: false },
-                          { name: "The Flow - West End Riverside", active: false },
-                          { name: "The Code - Northside Tech Valley", active: false }
-                       ].map((loc, i) => (
-                          <div 
-                             key={i} 
-                             className={`group flex items-center justify-between p-6 rounded-2xl cursor-pointer transition-all duration-300 ${loc.active ? 'bg-white/10 border border-white/10' : 'hover:bg-white/5 border border-transparent'}`}
-                          >
-                             <div className="flex items-center gap-4">
-                                <div className={`w-10 h-10 rounded-full flex items-center justify-center ${loc.active ? 'bg-orange-500 text-white' : 'bg-gray-800 text-gray-400 group-hover:text-white'}`}>
-                                   <MapPin className="w-5 h-5" />
-                                </div>
-                                <h3 className={`font-heading font-bold text-lg ${loc.active ? 'text-white' : 'text-gray-400 group-hover:text-white'}`}>{loc.name}</h3>
-                             </div>
-                             {loc.active && <ArrowRight className="w-5 h-5 text-orange-500" />}
-                          </div>
-                       ))}
+              
+              {/* Section Header */}
+              <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
+                 <div className="max-w-3xl">
+                    <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-700 text-sm font-bold text-gray-300 mb-6">
+                       Our Location
                     </div>
+                    <h2 className="text-4xl md:text-5xl font-heading font-bold leading-tight">
+                       Your Next Great Idea Starts at<br/>the Right Location
+                    </h2>
+                 </div>
+                 <p className="text-gray-400 max-w-xs text-sm leading-relaxed mb-2">
+                    Brixspace connects coffee shops, transport hubs, and communities.
+                 </p>
+              </div>
+
+              <div className="grid lg:grid-cols-2 gap-16 items-start">
+                 {/* Left Column: Location List */}
+                 <div className="space-y-8">
+                    {[
+                       { id: "01", name: "The Pulse - Downtown City Core", desc: "Perfect for startups, consultants, and deal-makers." },
+                       { id: "02", name: "The Calm - Eastside Retreat", desc: "Best for freelancers, writers, and remote workers." },
+                       { id: "03", name: "The Spark - West End Creative Zone", desc: "Expect murals, playlists, and community vibes." },
+                       { id: "04", name: "The Flow - West End Riverside Offices", desc: "Balance productivity and peace in one space." },
+                       { id: "05", name: "The Code - Northside Tech Valley", desc: "Made for devs, SaaS founders, and digital nomads." }
+                    ].map((loc, i) => (
+                       <div key={i} className="group flex items-center justify-between py-2 cursor-pointer border-b border-transparent hover:border-gray-800 transition-all">
+                          <div className="flex items-start gap-6">
+                             <span className="text-3xl font-heading font-bold text-[#009e4d] opacity-80 group-hover:opacity-100 transition-opacity">{loc.id}</span>
+                             <div>
+                                <h3 className="text-xl font-heading font-bold text-white mb-1 group-hover:text-[#009e4d] transition-colors">{loc.name}</h3>
+                                <p className="text-sm text-gray-500">{loc.desc}</p>
+                             </div>
+                          </div>
+                          <div className="w-10 h-10 rounded-full bg-[#ff914d] flex items-center justify-center shrink-0 opacity-80 group-hover:opacity-100 hover:scale-110 transition-all">
+                             <ArrowRight className="w-5 h-5 text-black rotate-45" />
+                          </div>
+                       </div>
+                    ))}
                  </div>
 
-                 <div className="relative h-[600px] rounded-[2rem] overflow-hidden hidden lg:block">
-                    <img src={privateOffice} alt="Location Preview" className="w-full h-full object-cover opacity-80" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#1A1D21] via-transparent to-transparent" />
+                 {/* Right Column: Image Grid Composition */}
+                 <div className="relative h-[600px] grid grid-cols-2 gap-4">
+                    {/* Tall Left Image */}
+                    <div className="relative h-full rounded-[2rem] overflow-hidden group">
+                       <img src={locationGroup} alt="Community" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                       <div className="absolute bottom-4 left-4 bg-transparent flex items-center gap-2">
+                           <span className="text-xs font-bold text-white drop-shadow-md">Community-Driven</span>
+                           <div className="w-8 h-8 bg-[#009e4d] rounded-lg flex items-center justify-center">
+                              <Users className="w-4 h-4 text-white" />
+                           </div>
+                       </div>
+                    </div>
+
+                    {/* Right Column Stacked Images */}
+                    <div className="flex flex-col gap-4 h-full">
+                       {/* Top Right Image */}
+                       <div className="relative h-1/2 rounded-[2rem] overflow-hidden group">
+                          <img src={aboutMeeting} alt="Meeting" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                          <div className="absolute top-4 left-4 flex items-center gap-2">
+                              <div className="w-8 h-8 bg-[#009e4d] rounded-lg flex items-center justify-center">
+                                 <Users className="w-4 h-4 text-white" />
+                              </div>
+                              <span className="text-xs font-bold text-white drop-shadow-md">Community-Driven</span>
+                          </div>
+                       </div>
+                       
+                       {/* Bottom Right Image */}
+                       <div className="relative h-1/2 rounded-[2rem] overflow-hidden group">
+                          <img src={locationDesk} alt="Working" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                       </div>
+                    </div>
                  </div>
               </div>
            </div>
