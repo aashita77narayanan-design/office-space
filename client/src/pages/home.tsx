@@ -22,6 +22,11 @@ import choose3 from "@/assets/images/choose-3.jpg";
 import choose4 from "@/assets/images/choose-4.jpg";
 import choose5 from "@/assets/images/choose-5.jpg";
 import choose6 from "@/assets/images/choose-6.jpg";
+import gallery1 from "@/assets/images/gallery-1.jpg";
+import gallery2 from "@/assets/images/gallery-2.jpg";
+import gallery3 from "@/assets/images/gallery-3.jpg";
+import gallery4 from "@/assets/images/gallery-4.jpg";
+import gallery5 from "@/assets/images/gallery-5.jpg";
 import avatar1 from "@/assets/images/avatar-1.jpg";
 import avatar2 from "@/assets/images/avatar-2.jpg";
 
@@ -431,6 +436,30 @@ export default function Home() {
                            </span>
                         </div>
                      </div>
+                  ))}
+               </div>
+           </div>
+        </section>
+
+        {/* GALLERY SECTION (NEW) */}
+        <section className="py-24 bg-white overflow-hidden">
+           <div className="container mx-auto px-4 md:px-6 mb-12 text-center">
+              <h2 className="text-4xl font-heading font-bold text-foreground">
+                 Take a look at our vibrant and dynamic workspaces.
+              </h2>
+           </div>
+           
+           <div className="w-full px-4">
+               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                  {[gallery1, gallery2, gallery3, gallery4, gallery5].map((img, i) => (
+                      <div key={i} className="h-[320px] rounded-[2rem] overflow-hidden group relative">
+                          <img 
+                            src={img} 
+                            alt={`Workspace Gallery ${i+1}`} 
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                          />
+                          <div className="absolute inset-0 bg-black/10 group-hover:bg-black/0 transition-colors" />
+                      </div>
                   ))}
                </div>
            </div>
