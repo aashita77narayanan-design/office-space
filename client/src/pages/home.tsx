@@ -47,6 +47,7 @@ import gallery4 from "@/assets/images/gallery-4.jpg";
 import gallery5 from "@/assets/images/gallery-5.jpg";
 import { Link } from "wouter";
 import useEmblaCarousel from "embla-carousel-react";
+import Autoplay from "embla-carousel-autoplay";
 import officeExt1 from "@/assets/images/office-ext-1.jpg";
 import warehouse1 from "@/assets/images/warehouse-1.jpg";
 import meeting1 from "@/assets/images/meeting-1.jpg";
@@ -54,7 +55,9 @@ import retail1 from "@/assets/images/retail-1.jpg";
 import coworking1 from "@/assets/images/coworking-1.jpg";
 
 export default function Home() {
-   const [emblaRef] = useEmblaCarousel({ loop: true, align: "start" });
+   const [emblaRef] = useEmblaCarousel({ loop: true, align: "start" }, [
+      Autoplay({ delay: 3000, stopOnInteraction: false }),
+   ]);
 
    return (
       <div className="min-h-screen flex flex-col font-sans bg-white">
