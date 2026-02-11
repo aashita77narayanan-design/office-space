@@ -72,22 +72,19 @@ export default function Home() {
       return () => clearInterval(intervalId);
    }, []);
 
-   // Auto-slide logic for Testimonials (Set Interval)
+   // Auto-scroll logic for Testimonials (Smooth Continuous)
    useEffect(() => {
       const container = testimonialScrollRef.current;
       if (!container) return;
 
+      const step = 1; // Speed of scroll
       const interval = setInterval(() => {
-         const cardWidth = container.firstElementChild?.clientWidth || 0;
-         const gap = 32; // gap-8 is 32px
-         const scrollAmount = cardWidth + gap;
-         
-         if (container.scrollLeft + container.clientWidth >= container.scrollWidth - 10) {
-            container.scrollTo({ left: 0, behavior: 'smooth' });
+         if (container.scrollLeft + container.clientWidth >= container.scrollWidth) {
+             container.scrollLeft = 0; // Reset to start
          } else {
-            container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+             container.scrollLeft += step;
          }
-      }, 4000); // 4 seconds interval
+      }, 20); // 20ms interval for smooth continuous flow
 
       return () => clearInterval(interval);
    }, []);
@@ -135,8 +132,41 @@ export default function Home() {
          text: "They helped us negotiate a great deal for our new startup office. Highly recommended for startups.",
          author: "Sameer T.",
          role: "Founder",
-         avatar: avatarDaniel, // Reusing for variety
+         avatar: avatarDaniel, 
          initials: "ST"
+      },
+      // Added more testimonials as requested
+      {
+         type: 'text',
+         text: "Finding a compliant industrial shed was a challenge until we met the team. Smooth process from day one.",
+         author: "Narendra P.",
+         role: "Manufacturing Unit Head",
+         avatar: avatar1,
+         initials: "NP"
+      },
+      {
+         type: 'text',
+         text: "Excellent portfolio of properties. We got exactly what we were looking for in Vijay Nagar.",
+         author: "Meera R.",
+         role: "Boutique Owner",
+         avatar: avatarLina,
+         initials: "MR"
+      },
+      {
+         type: 'text',
+         text: "Their legal due diligence saved us from a potential bad investment. True professionals.",
+         author: "Rajesh G.",
+         role: "Real Estate Investor",
+         avatar: avatar2,
+         initials: "RG"
+      },
+       {
+         type: 'text',
+         text: "We scaled our operations to 3 new locations in Indore, all handled seamlessly by Officespaceindore.",
+         author: "Karthik B.",
+         role: "Operations Manager",
+         avatar: avatarDaniel,
+         initials: "KB"
       }
    ];
 
@@ -765,10 +795,10 @@ export default function Home() {
                   {/* Slider Grid */}
                   <div 
                      ref={testimonialScrollRef}
-                     className="flex gap-8 overflow-x-auto snap-x no-scrollbar pb-8"
+                     className="flex gap-8 overflow-x-auto no-scrollbar pb-8"
                   >
                      {testimonials.map((item, index) => (
-                        <div key={index} className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] shrink-0 snap-center">
+                        <div key={index} className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] shrink-0">
                            {item.type === 'video' ? (
                               <div className="relative rounded-[2.5rem] overflow-hidden h-[450px] group shadow-xl w-full">
                                  <img
