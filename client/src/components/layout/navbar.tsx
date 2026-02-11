@@ -4,7 +4,7 @@ import { Search } from "lucide-react";
 
 export function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 py-4">
+    <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-100 py-3">
       <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
         {/* Logo */}
         <Link href="/">
@@ -12,28 +12,27 @@ export function Navbar() {
             <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center transform group-hover:rotate-12 transition-transform">
               <div className="w-4 h-4 border-2 border-white rounded-sm" />
             </div>
-            <span className="font-heading font-bold text-xl tracking-tight text-foreground uppercase">
-              Officespaceindore
+            <span className="font-heading font-bold text-xl tracking-tight text-foreground">
+              OFFICE SPACE.
             </span>
           </a>
         </Link>
 
         {/* Navigation Links - Hidden on Mobile */}
-        <div className="hidden md:flex items-center gap-8 font-medium text-sm text-muted-foreground">
+        <div className="hidden md:flex items-center gap-8 font-medium text-md text-gray-900">
           <Link href="/">
-            <a className="text-foreground hover:text-primary transition-colors">
+            <a className="text-black hover:text-primary transition-colors">
               Home
             </a>
           </Link>
           <Link href="/about">
             <a className="hover:text-primary transition-colors">About Us</a>
           </Link>
-          <Link href="/services">
-            <a className="hover:text-primary transition-colors">Services</a>
-          </Link>
-          <Link href="/residential">
-            <a className="hover:text-primary transition-colors">Residential</a>
-          </Link>
+          <div className="group relative cursor-pointer py-2">
+            <span className="hover:text-primary transition-colors flex items-center gap-1">
+              Pages <span className="text-[10px]"></span>
+            </span>
+          </div>
           <Link href="/events">
             <a className="hover:text-primary transition-colors">Events</a>
           </Link>
@@ -44,14 +43,12 @@ export function Navbar() {
 
         {/* Action Buttons */}
         <div className="flex items-center gap-4">
-          <Link href="/contact">
-             <Button
-               size="sm"
-               className="bg-primary hover:bg-primary/90 text-white font-bold px-6 rounded-full shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5"
-             >
-               Get In Touch
-             </Button>
-          </Link>
+          <Button
+            size="sm"
+            className="bg-[#00712d] hover:bg-[#00712d] text-white font-bold px-6 py-4 rounded-full shadow-lg shadow-primary/20 transition-all hover:-translate-y-0.5"
+          >
+            Get In Touch
+          </Button>
         </div>
       </div>
     </nav>
