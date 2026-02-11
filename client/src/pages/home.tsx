@@ -848,22 +848,22 @@ export default function Home() {
 
                                  {/* User Profile - Bottom */}
                                  <div className="flex items-center gap-4 mt-auto">
-                                    <Avatar className="w-12 h-12">
-                                       <AvatarImage src={item.avatar} className="object-cover" />
+                                    <Avatar className="w-10 h-10 border-none bg-transparent">
+                                       <AvatarImage src={item.avatar} className="object-cover rounded-full" />
                                        <AvatarFallback>{item.initials}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                       <h4 className="font-bold text-gray-900 text-base">
+                                       <h4 className="font-bold text-gray-900 text-[15px] leading-tight">
                                           {item.author}
                                        </h4>
-                                       <p className="text-sm text-gray-500">
+                                       <p className="text-[13px] text-gray-500 font-medium">
                                           {item.role}
                                        </p>
                                     </div>
                                  </div>
 
-                                 {/* Quote Icon - Bottom Right */}
-                                 <Quote className="absolute bottom-10 right-10 w-12 h-12 text-gray-200 fill-gray-200" />
+                                 {/* Quote Icon - Bottom Right - Faint */}
+                                 <Quote className="absolute bottom-10 right-10 w-12 h-12 text-gray-200/50 fill-gray-200/50 rotate-180" />
                               </div>
                            )}
                         </div>
