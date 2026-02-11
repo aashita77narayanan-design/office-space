@@ -321,7 +321,7 @@ export default function Home() {
             </section>
 
             {/* WORKSPACE OPTIONS */}
-            <section className="py-24 px-24 bg-gray-50">
+            <section className="py-14 px-24 bg-gray-50">
                <div className="container mx-auto px-4 md:px-6">
                   <div className="flex flex-col md:flex-row justify-between items-end mb-12 gap-6">
                      <div className="max-w-xl">
@@ -412,7 +412,7 @@ export default function Home() {
             </section>
 
             {/* ATMOSPHERE SECTION - Full Width with Parallax feel */}
-            <section className="py-14 bg-white overflow-hidden">
+            <section className="py-14 px-24 bg-white overflow-hidden">
                <div className="container mx-auto px-4 md:px-6 mb-12 text-center max-w-3xl">
                   <span className="text-[#00712d] font-bold tracking-wider text-md uppercase mb-3 block">
                      Gallery
@@ -431,7 +431,10 @@ export default function Home() {
                         { img: retail1, title: "Retail & Showrooms" },
                         { img: coworking1, title: "Coworking Spaces" },
                      ].map((item, index) => (
-                        <div key={index} className="flex-[0_0_85%] md:flex-[0_0_40%] lg:flex-[0_0_30%] min-w-0 pl-4">
+                        <div
+                           key={index}
+                           className="flex-[0_0_85%] md:flex-[0_0_40%] lg:flex-[0_0_30%] min-w-0 pl-4"
+                        >
                            <div className="h-[400px] rounded-2xl overflow-hidden relative group shadow-lg">
                               <img
                                  src={item.img}
@@ -450,7 +453,7 @@ export default function Home() {
             </section>
 
             {/* WHY CHOOSE US SECTION */}
-            <section className="py-24 bg-white">
+            <section className="py-14 px-24 bg-white">
                <div className="container mx-auto px-4 md:px-6 mb-16">
                   <div className="flex flex-col lg:flex-row justify-between items-end gap-8">
                      <div className="max-w-2xl text-left">
@@ -531,7 +534,7 @@ export default function Home() {
             </section>
 
             {/* TESTIMONIALS SECTION */}
-            <section className="py-24 bg-white">
+            <section className="py-14 px-24 bg-white">
                <div className="container mx-auto px-4 md:px-6">
                   {/* Header */}
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
@@ -547,7 +550,7 @@ export default function Home() {
                      </div>
                      <Button
                         size="lg"
-                        className="bg-[#009e4d] hover:bg-[#008a43] text-white font-bold h-12 px-8 rounded-full shadow-lg shadow-primary/20 transition-all border-none"
+                        className="bg-[#00712d] hover:bg-[#00712d] text-white font-bold h-12 px-8 rounded-full shadow-lg shadow-primary/20 transition-all border-none"
                      >
                         See All Stories
                      </Button>
@@ -574,7 +577,7 @@ export default function Home() {
                            <span className="text-white font-bold text-lg drop-shadow-md">
                               Client Success
                            </span>
-                           <div className="w-12 h-12 bg-[#009e4d] rounded-xl flex items-center justify-center shadow-lg text-white">
+                           <div className="w-12 h-12 bg-[#00712d] rounded-xl flex items-center justify-center shadow-lg text-white">
                               <Users className="w-6 h-6" />
                            </div>
                         </div>
@@ -656,10 +659,10 @@ export default function Home() {
             </section>
 
             {/* CTA SECTION */}
-            <section className="py-24 bg-gray-50">
+            <section className="py-14 px-60 bg-gray-50">
                <div className="container mx-auto px-4 md:px-6">
-                  <div className="bg-white rounded-[3rem] p-12 md:p-20 shadow-2xl text-center relative overflow-hidden">
-                     <div className="relative z-10 max-w-2xl mx-auto space-y-8">
+                  <div className="bg-white rounded-[3rem] p-12 md:p-10 shadow-2xl text-center relative overflow-hidden">
+                     <div className="relative z-10 max-w-2xl mx-auto space-y-4">
                         <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight">
                            Let’s Find the Right Space for Your Business
                         </h2>
@@ -671,7 +674,7 @@ export default function Home() {
                            <Link href="/contact">
                               <Button
                                  size="lg"
-                                 className="bg-primary hover:bg-primary/90 text-white font-bold h-14 px-10 rounded-full shadow-xl shadow-primary/20"
+                                 className="bg-[#00712d] hover:bg-[#00712d] text-white font-bold h-14 px-10 rounded-full shadow-xl shadow-primary/20"
                               >
                                  Call Us Today
                               </Button>
