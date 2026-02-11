@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
-import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus } from "lucide-react";
+import { Play, ArrowRight, Check, MapPin, Users, Wifi, Coffee, Printer, Lock, Calendar, Plus, Diamond, Star, Lightbulb, Target, Wallet } from "lucide-react";
 import heroImage from "@/assets/images/hero-new.jpg";
 import cardCollab from "@/assets/images/card-collab.jpg";
 import meetingRoom from "@/assets/images/meeting-room.jpg";
@@ -16,6 +16,12 @@ import aboutMeeting from "@/assets/images/about-meeting.jpg";
 import aboutStanding from "@/assets/images/about-standing.jpg";
 import locationGroup from "@/assets/images/location-group.jpg";
 import locationDesk from "@/assets/images/location-desk.jpg";
+import choose1 from "@/assets/images/choose-1.jpg";
+import choose2 from "@/assets/images/choose-2.jpg";
+import choose3 from "@/assets/images/choose-3.jpg";
+import choose4 from "@/assets/images/choose-4.jpg";
+import choose5 from "@/assets/images/choose-5.jpg";
+import choose6 from "@/assets/images/choose-6.jpg";
 import avatar1 from "@/assets/images/avatar-1.jpg";
 import avatar2 from "@/assets/images/avatar-2.jpg";
 
@@ -381,34 +387,48 @@ export default function Home() {
 
         {/* COMMUNITY/VISION SECTION */}
         <section className="py-24 bg-white">
-           <div className="container mx-auto px-4 md:px-6 text-center mb-16">
-               <span className="text-primary font-bold tracking-wider text-sm uppercase mb-3 block">Why Choose Us</span>
-               <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground">
-                  Where Visionaries Come to Work, Together.
-               </h2>
+           <div className="container mx-auto px-4 md:px-6 mb-16">
+               <div className="flex flex-col lg:flex-row justify-between items-end gap-8">
+                   <div className="max-w-2xl text-left">
+                       <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-200 text-sm font-bold text-gray-600 bg-transparent mb-6">
+                           Why choose us
+                       </div>
+                       <h2 className="text-4xl md:text-5xl font-heading font-bold text-foreground leading-tight">
+                           Where Visionaries Come to<br/>Work, Together.
+                       </h2>
+                   </div>
+                   <p className="text-gray-500 max-w-sm text-sm leading-relaxed mb-2 text-right lg:text-left">
+                       Here's why entrepreneurs, freelancers, and remote teams choose us as their growth hub:
+                   </p>
+               </div>
            </div>
 
            <div className="container mx-auto px-4 md:px-6">
                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                   {[
-                     { icon: Wifi, title: "Super Fast Internet" },
-                     { icon: Calendar, title: "Flexible Membership" },
-                     { icon: Users, title: "Vibrant Community" },
-                     { icon: Coffee, title: "Premium Coffee & Tea" },
-                     { icon: Lock, title: "Secure Access 24/7" },
-                     { icon: Printer, title: "Business Class Printing" },
+                     { icon: Diamond, title: "Built for Real Productivity", image: choose1 },
+                     { icon: Star, title: "Flexible Plans for Every Stage", image: choose2 },
+                     { icon: Lightbulb, title: "Vibrant Collaborative Culture", image: choose3 },
+                     { icon: MapPin, title: "Locations That Work for You", image: choose4 },
+                     { icon: Target, title: "Amenities That Go Beyond", image: choose5 },
+                     { icon: Wallet, title: "Memberships That Evolve", image: choose6 },
                   ].map((benefit, i) => (
-                     <div key={i} className="group bg-white rounded-[2rem] p-8 border border-gray-100 hover:border-[#009e4d] hover:shadow-2xl transition-all duration-300 cursor-pointer text-left">
-                        <div className="w-16 h-16 rounded-2xl bg-green-50 group-hover:bg-[#009e4d] flex items-center justify-center mb-6 transition-colors duration-300">
-                           <benefit.icon className="w-8 h-8 text-[#009e4d] group-hover:text-white transition-colors duration-300" />
-                        </div>
-                        <h3 className="text-2xl font-heading font-bold text-foreground mb-3 group-hover:text-[#009e4d] transition-colors">{benefit.title}</h3>
-                        <p className="text-gray-500 leading-relaxed mb-6">
-                           Distinctively re-engineer revolutionary meta-services and premium architectures.
-                        </p>
-                        <div className="flex items-center gap-2 text-sm font-bold text-foreground group-hover:text-[#009e4d] transition-colors">
-                           <span>Read More</span>
-                           <ArrowRight className="w-4 h-4" />
+                     <div key={i} className="group relative h-80 rounded-[2rem] overflow-hidden cursor-pointer shadow-lg hover:shadow-2xl transition-all duration-500">
+                        {/* Background Image */}
+                        <img 
+                           src={benefit.image} 
+                           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" 
+                           alt={benefit.title}
+                        />
+                        
+                        {/* Floating Content Card */}
+                        <div className="absolute bottom-6 left-6 right-6 bg-white rounded-2xl p-6 flex flex-col items-center justify-center gap-3 shadow-lg transform translate-y-0 group-hover:-translate-y-2 transition-transform duration-300">
+                           <div className="w-10 h-10 rounded-lg bg-[#009e4d] flex items-center justify-center text-white">
+                              <benefit.icon className="w-5 h-5" />
+                           </div>
+                           <span className="font-heading font-bold text-foreground text-center text-sm md:text-base">
+                              {benefit.title}
+                           </span>
                         </div>
                      </div>
                   ))}
