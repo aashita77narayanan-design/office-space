@@ -46,8 +46,16 @@ import gallery3 from "@/assets/images/gallery-3.jpg";
 import gallery4 from "@/assets/images/gallery-4.jpg";
 import gallery5 from "@/assets/images/gallery-5.jpg";
 import { Link } from "wouter";
+import useEmblaCarousel from "embla-carousel-react";
+import officeExt1 from "@/assets/images/office-ext-1.jpg";
+import warehouse1 from "@/assets/images/warehouse-1.jpg";
+import meeting1 from "@/assets/images/meeting-1.jpg";
+import retail1 from "@/assets/images/retail-1.jpg";
+import coworking1 from "@/assets/images/coworking-1.jpg";
 
 export default function Home() {
+   const [emblaRef] = useEmblaCarousel({ loop: true, align: "start" });
+
    return (
       <div className="min-h-screen flex flex-col font-sans bg-white">
          <Navbar />
@@ -411,162 +419,29 @@ export default function Home() {
                   </h2>
                </div>
 
-               <div className="flex gap-4 overflow-hidden hover:overflow-x-auto pb-4 snap-x">
-                  {/* Just a horizontal scroll strip of images to match the screenshot vibe */}
-                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group ml-4 md:ml-20">
-                     <img
-                        src={serviceWarehouse}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                     <div className="absolute inset-0 bg-black/40 flex items-end p-6">
-                        <span className="text-white font-bold">
-                           Industrial & Warehousing
-                        </span>
-                     </div>
-                  </div>
-                  <div className="min-w-[300px] md:min-w-[500px] h-[300px] rounded-2xl overflow-hidden relative group">
-                     <img
-                        src={heroImage}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                  </div>
-                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group">
-                     <img
-                        src={aboutMeeting}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                  </div>
-                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group mr-4 md:mr-20">
-                     <img
-                        src={locationDesk}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                  </div>
-               </div>
-            </section>
-
-            {/* LOCATIONS SECTION - Dark Theme */}
-            <section className="py-14 bg-[#0a0a0a] text-white relative overflow-hidden font-sans">
-               <div className="container mx-auto px-4 md:px-6 relative z-10">
-                  {/* Section Header */}
-                  <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
-                     <div className="max-w-3xl">
-                        <div className="inline-flex items-center px-4 py-1.5 rounded-full border border-gray-700 text-sm font-bold text-gray-300 mb-6">
-                           Market Presence
-                        </div>
-                        <h2 className="text-4xl md:text-5xl font-heading font-bold leading-tight">
-                           Strategically Located Across
-                           <br />
-                           Indore's Key Business Hubs
-                        </h2>
-                     </div>
-                     <p className="text-gray-400 max-w-xs text-sm leading-relaxed mb-2">
-                        We cover all major commercial corridors in Indore.
-                     </p>
-                  </div>
-
-                  <div className="grid lg:grid-cols-2 gap-16 items-start">
-                     {/* Left Column: Location List */}
-                     <div className="space-y-8">
-                        {[
-                           {
-                              id: "01",
-                              name: "Downtown City Core",
-                              desc: "Prime for corporate headquarters and finance.",
-                           },
-                           {
-                              id: "02",
-                              name: "IT Park & Super Corridor",
-                              desc: "The tech hub for startups and MNCs.",
-                           },
-                           {
-                              id: "03",
-                              name: "Vijay Nagar & AB Road",
-                              desc: "High-street retail and premium offices.",
-                           },
-                           {
-                              id: "04",
-                              name: "Industrial Area (Pithampur)",
-                              desc: "Manufacturing and warehousing zones.",
-                           },
-                           {
-                              id: "05",
-                              name: "Residential Zones",
-                              desc: "Affordable housing projects via Sastamakan.",
-                           },
-                        ].map((loc, i) => (
-                           <div
-                              key={i}
-                              className="group flex items-center justify-between py-2 cursor-pointer border-b border-transparent hover:border-gray-800 transition-all"
-                           >
-                              <div className="flex items-start gap-6">
-                                 <span className="text-3xl font-heading font-bold text-[#009e4d] opacity-80 group-hover:opacity-100 transition-opacity">
-                                    {loc.id}
-                                 </span>
-                                 <div>
-                                    <h3 className="text-xl font-heading font-bold text-white mb-1 group-hover:text-[#009e4d] transition-colors">
-                                       {loc.name}
-                                    </h3>
-                                    <p className="text-sm text-gray-500">
-                                       {loc.desc}
-                                    </p>
-                                 </div>
-                              </div>
-                              <div className="w-10 h-10 rounded-full bg-[#ff914d] flex items-center justify-center shrink-0 opacity-80 group-hover:opacity-100 hover:scale-110 transition-all">
-                                 <ArrowRight className="w-5 h-5 text-black rotate-45" />
-                              </div>
-                           </div>
-                        ))}
-                     </div>
-
-                     {/* Right Column: Image Grid Composition */}
-                     <div className="relative h-[600px] grid grid-cols-2 gap-4">
-                        {/* Tall Left Image */}
-                        <div className="relative h-full rounded-[2rem] overflow-hidden group">
-                           <img
-                              src={locationGroup}
-                              alt="Community"
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                           />
-                           <div className="absolute bottom-4 left-4 bg-transparent flex items-center gap-2">
-                              <span className="text-xs font-bold text-white drop-shadow-md">
-                                 Verified
-                              </span>
-                              <div className="w-8 h-8 bg-[#009e4d] rounded-lg flex items-center justify-center">
-                                 <Check className="w-4 h-4 text-white" />
-                              </div>
-                           </div>
-                        </div>
-
-                        {/* Right Column Stacked Images */}
-                        <div className="flex flex-col gap-4 h-full">
-                           {/* Top Right Image */}
-                           <div className="relative h-1/2 rounded-[2rem] overflow-hidden group">
+               <div className="overflow-hidden" ref={emblaRef}>
+                  <div className="flex gap-4 px-4 md:px-20 cursor-grab active:cursor-grabbing">
+                     {[
+                        { img: officeExt1, title: "Modern Corporate Offices" },
+                        { img: warehouse1, title: "Industrial & Warehousing" },
+                        { img: meeting1, title: "Meeting & Conference Rooms" },
+                        { img: retail1, title: "Retail & Showrooms" },
+                        { img: coworking1, title: "Coworking Spaces" },
+                     ].map((item, index) => (
+                        <div key={index} className="flex-[0_0_85%] md:flex-[0_0_40%] lg:flex-[0_0_30%] min-w-0 pl-4">
+                           <div className="h-[400px] rounded-2xl overflow-hidden relative group shadow-lg">
                               <img
-                                 src={aboutMeeting}
-                                 alt="Meeting"
-                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                                 src={item.img}
+                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                               />
-                              <div className="absolute top-4 left-4 flex items-center gap-2">
-                                 <div className="w-8 h-8 bg-[#009e4d] rounded-lg flex items-center justify-center">
-                                    <Users className="w-4 h-4 text-white" />
-                                 </div>
-                                 <span className="text-xs font-bold text-white drop-shadow-md">
-                                    Network
+                              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex items-end p-8">
+                                 <span className="text-white text-2xl font-heading font-bold drop-shadow-md">
+                                    {item.title}
                                  </span>
                               </div>
                            </div>
-
-                           {/* Bottom Right Image */}
-                           <div className="relative h-1/2 rounded-[2rem] overflow-hidden group">
-                              <img
-                                 src={locationDesk}
-                                 alt="Working"
-                                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                              />
-                           </div>
                         </div>
-                     </div>
+                     ))}
                   </div>
                </div>
             </section>
