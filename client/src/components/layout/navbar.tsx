@@ -28,11 +28,9 @@ export function Navbar() {
           <Link href="/about">
             <a className="hover:text-primary transition-colors">About Us</a>
           </Link>
-          <div className="group relative cursor-pointer py-2">
-            <span className="hover:text-primary transition-colors flex items-center gap-1">
-              Pages <span className="text-[10px]"></span>
-            </span>
-          </div>
+          <Link href="/services">
+            <a className="hover:text-primary transition-colors">Services</a>
+          </Link>
           <Link href="/events">
             <a className="hover:text-primary transition-colors">Events</a>
           </Link>

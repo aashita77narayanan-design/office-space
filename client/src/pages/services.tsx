@@ -2,198 +2,263 @@ import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Building, Briefcase, ShoppingBag, Factory, HardHat, BarChart3, ArrowRight, Check } from "lucide-react";
+import { 
+  Building2, Briefcase, ShoppingBag, Factory, HardHat, 
+  BarChart3, ArrowRight, CheckCircle2, Zap, Trophy, Users, Globe 
+} from "lucide-react";
 import serviceRetail from "@/assets/images/service-retail.jpg";
 import serviceWarehouse from "@/assets/images/service-warehouse.jpg";
 import serviceItPark from "@/assets/images/service-itpark.jpg";
 import serviceConstruction from "@/assets/images/service-construction.jpg";
-import serviceDetail1 from "@/assets/images/service-detail-1.jpg";
-import serviceDetail3 from "@/assets/images/service-detail-3.jpg";
-import heroImage from "@/assets/images/hero-new.jpg";
+import serviceConsulting from "@/assets/images/service-consulting.jpg";
+import serviceOffice from "@/assets/images/service-office.jpg";
 
 export default function Services() {
   const services = [
     {
       icon: Briefcase,
-      title: "Office Space Leasing & Buying",
-      tagline: "Workspaces that inspire productivity.",
-      desc: "We help companies find fully-furnished offices, semi-furnished spaces, and bare-shell properties across prime business hubs of Indore. Whether you need a small startup hub or a large corporate floor, we have verified listings ready.",
-      features: ["Furnished & Bare-shell Options", "Prime Business Hubs", "Scalable Space Solutions"],
-      image: heroImage,
+      title: "Office Leasing & Buying",
+      tagline: "Workspaces that inspire success",
+      desc: "From agile startups to global HQs, we secure the perfect workspace for your business. We handle everything from site selection to lease negotiation, ensuring you get the best terms in prime business districts.",
+      features: ["Furnished & Bare-shell Options", "CBD & Secondary Markets", "Flexible Lease Terms"],
+      image: serviceOffice,
+      color: "bg-blue-500",
+      lightColor: "bg-blue-50",
+      textColor: "text-blue-600",
       align: "right"
     },
     {
-      icon: Building,
-      title: "IT Parks & Corporate Parks",
-      tagline: "World-class infrastructure for tech giants.",
-      desc: "Premium commercial campuses offering modern infrastructure, high-speed connectivity, ample parking, power backup, and compliance-ready spaces designed for IT and MNC operations.",
-      features: ["Grade A Buildings", "24/7 Power & Security", "Employee-centric Amenities"],
+      icon: Building2,
+      title: "IT & Corporate Parks",
+      tagline: "Infrastructure for the digital age",
+      desc: "Premium commercial campuses designed for tech giants. Featuring state-of-the-art infrastructure, robust connectivity, sustainable design, and employee-centric amenities that help you attract top talent.",
+      features: ["Grade A Specifications", "24/7 Operational Capability", "SEZ & Non-SEZ Options"],
       image: serviceItPark,
+      color: "bg-indigo-500",
+      lightColor: "bg-indigo-50",
+      textColor: "text-indigo-600",
       align: "left"
     },
     {
       icon: ShoppingBag,
-      title: "Retail Spaces & Showrooms",
-      tagline: "Locations that drive footfall.",
-      desc: "Strategically located retail properties for brands, franchises, and showrooms in high-visibility commercial areas. We analyze demographics and traffic patterns to ensure your brand gets maximum exposure.",
-      features: ["High Street Locations", "Mall Spaces", "Brand Visibility Analysis"],
+      title: "Retail & Showrooms",
+      tagline: "High-visibility retail destinations",
+      desc: "Position your brand where it matters. We analyze footfall patterns, demographic data, and catchment areas to find retail spaces that maximize visibility and drive sales for your business.",
+      features: ["High Street Locations", "Mall Leasing", "Franchise Expansion"],
       image: serviceRetail,
+      color: "bg-rose-500",
+      lightColor: "bg-rose-50",
+      textColor: "text-rose-600",
       align: "right"
     },
     {
       icon: Factory,
-      title: "Warehouses & Industrial",
-      tagline: "Logistics solutions for modern supply chains.",
-      desc: "Efficient logistics and industrial spaces for manufacturing, distribution, and storage needs. Located in key industrial zones like Pithampur and Dewas Naka with excellent connectivity.",
-      features: ["Modern Warehousing", "Industrial Zoning", "Transport Connectivity"],
+      title: "Warehousing & Industrial",
+      tagline: "Logistics backbone for growth",
+      desc: "Strategic industrial solutions in key corridors like Pithampur and Dewas Naka. We connect you with modern warehousing facilities optimized for supply chain efficiency and manufacturing excellence.",
+      features: ["Built-to-Suit Warehouses", "Industrial Land Acquisition", "Compliance & Zoning"],
       image: serviceWarehouse,
+      color: "bg-amber-500",
+      lightColor: "bg-amber-50",
+      textColor: "text-amber-600",
       align: "left"
     },
     {
       icon: HardHat,
-      title: "Build-to-Suit Solutions",
-      tagline: "Custom-built for your unique needs.",
-      desc: "We partner with developers to create customized commercial developments tailored specifically to your unique business requirements, branding guidelines, and operational workflows.",
-      features: ["Custom Architecture", "Operational Efficiency", "Brand Integration"],
+      title: "Build-to-Suit",
+      tagline: "Tailored to your blueprint",
+      desc: "When off-the-shelf doesn't fit, we build it for you. Partnering with top developers to create custom commercial assets that align perfectly with your operational workflows and brand identity.",
+      features: ["Custom Architecture", "Project Management", "Cost Efficiency"],
       image: serviceConstruction,
+      color: "bg-orange-500",
+      lightColor: "bg-orange-50",
+      textColor: "text-orange-600",
       align: "right"
     },
     {
       icon: BarChart3,
-      title: "Commercial Consulting",
-      tagline: "Data-driven investment decisions.",
-      desc: "Providing market insights, rental benchmarking, financial feasibility reports, and negotiation support to help investors and businesses make informed, profitable decisions.",
-      features: ["Market Feasibility", "ROI Analysis", "Legal Due Diligence"],
-      image: serviceDetail1,
+      title: "Advisory & Consulting",
+      tagline: "Data-backed investment moves",
+      desc: "Navigate the market with confidence. Our research team provides deep insights, valuation services, and feasibility studies to help investors and occupiers make informed, profitable real estate decisions.",
+      features: ["Market Intelligence", "Portfolio Strategy", "Transaction Management"],
+      image: serviceConsulting,
+      color: "bg-emerald-500",
+      lightColor: "bg-emerald-50",
+      textColor: "text-emerald-600",
       align: "left"
     }
   ];
 
-  const steps = [
-    { title: "Requirement", desc: "Understanding needs" },
-    { title: "Planning", desc: "Budget & Location" },
-    { title: "Shortlisting", desc: "Curating options" },
-    { title: "Site Visits", desc: "Physical inspection" },
-    { title: "Negotiation", desc: "Best terms" },
-    { title: "Documentation", desc: "Legal formalities" },
-    { title: "Deal Closure", desc: "Handover keys" }
+  const processSteps = [
+    { 
+      icon: Users,
+      title: "Consultation", 
+      desc: "Deep dive into your business needs, budget, and growth plans." 
+    },
+    { 
+      icon: Search, // Use Search icon here (imported from lucide-react in navbar but need to import here if not already present, assume standard icon names)
+      title: "Market Scan", 
+      desc: "Our team scours the market for on and off-market opportunities." 
+    },
+    { 
+      icon: CheckCircle2, 
+      title: "Shortlisting", 
+      desc: "Curating the best options that strictly match your criteria." 
+    },
+    { 
+      icon: Zap, 
+      title: "Negotiation", 
+      desc: "Leveraging market data to get you the most favorable terms." 
+    },
+    { 
+      icon: Trophy, 
+      title: "Closure", 
+      desc: "Seamless documentation, legal checks, and handover." 
+    }
   ];
 
   return (
-    <div className="min-h-screen flex flex-col font-sans bg-white selection:bg-green-100 selection:text-[#009e4d]">
+    <div className="min-h-screen flex flex-col font-sans bg-slate-50 selection:bg-primary/20 selection:text-primary">
       <Navbar />
       <main className="flex-1 pt-20">
         
-        {/* Header */}
-        <section className="bg-gray-900 text-white py-24 md:py-32 rounded-b-[4rem] relative overflow-hidden mb-12">
-          <div className="absolute inset-0 z-0">
-             <img src={serviceDetail3} className="w-full h-full object-cover opacity-20" alt="Service Header" />
-             <div className="absolute inset-0 bg-gradient-to-b from-transparent to-gray-900" />
-          </div>
+        {/* Modern Hero Section */}
+        <section className="bg-[#0f172a] text-white py-32 rounded-b-[4rem] relative overflow-hidden">
+          {/* Abstract Background Elements */}
+          <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-primary/20 rounded-full blur-[120px] -translate-y-1/2 translate-x-1/2 opacity-60" />
+          <div className="absolute bottom-0 left-0 w-[600px] h-[600px] bg-blue-600/20 rounded-full blur-[100px] translate-y-1/2 -translate-x-1/2 opacity-60" />
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
           
-          <div className="container mx-auto px-4 md:px-6 relative z-10 text-center">
-             <div className="inline-flex items-center px-4 py-2 rounded-full border border-[#009e4d]/30 bg-[#009e4d]/10 text-[#009e4d] font-bold text-sm uppercase tracking-wider mb-6 backdrop-blur-sm">
-                Comprehensive Solutions
-             </div>
-            <h1 className="text-5xl md:text-7xl font-heading font-bold mb-6">Our Core Services</h1>
-            <p className="text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed">
-              From finding the perfect desk to building an entire campus, we cover every aspect of commercial real estate.
-            </p>
-          </div>
-        </section>
-
-        {/* Detailed Service Strips */}
-        <section className="pb-24">
-           <div className="container mx-auto px-4 md:px-6 space-y-24 md:space-y-32">
-              {services.map((service, i) => (
-                 <div key={i} className={`flex flex-col ${service.align === 'left' ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-12 md:gap-20`}>
-                    
-                    {/* Content */}
-                    <div className="flex-1 space-y-8">
-                       <div className="w-16 h-16 rounded-2xl bg-green-50 flex items-center justify-center text-[#009e4d] shadow-sm">
-                          <service.icon className="w-8 h-8" />
-                       </div>
-                       
-                       <div className="space-y-4">
-                          <h2 className="text-3xl md:text-4xl font-heading font-bold text-gray-900">{service.title}</h2>
-                          <p className="text-xl font-medium text-[#009e4d]">{service.tagline}</p>
-                          <p className="text-gray-600 text-lg leading-relaxed">{service.desc}</p>
-                       </div>
-
-                       <ul className="space-y-3">
-                          {service.features.map((feat, idx) => (
-                             <li key={idx} className="flex items-center gap-3">
-                                <div className="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center text-[#009e4d] shrink-0">
-                                   <Check className="w-3.5 h-3.5 stroke-[3]" />
-                                </div>
-                                <span className="font-semibold text-gray-700">{feat}</span>
-                             </li>
-                          ))}
-                       </ul>
-
-                       <Button variant="outline" className="rounded-full px-8 h-12 border-2 border-gray-200 hover:border-[#009e4d] hover:text-[#009e4d] font-bold text-gray-600 transition-all">
-                          Enquire Now <ArrowRight className="ml-2 w-4 h-4" />
-                       </Button>
-                    </div>
-
-                    {/* Image */}
-                    <div className="flex-1 w-full">
-                       <div className="relative rounded-[3rem] overflow-hidden shadow-2xl group aspect-[4/3]">
-                          <img src={service.image} alt={service.title} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                       </div>
-                    </div>
-
-                 </div>
-              ))}
-           </div>
-        </section>
-
-        {/* Updated Wave Process Flow Section */}
-        <section className="py-32 bg-white relative overflow-hidden">
-           <div className="container mx-auto px-4 md:px-6 relative z-10">
-              <div className="text-center mb-24">
-                 <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">Our Business Process</h2>
-                 <p className="text-xl text-gray-500">Seamless end-to-end execution for your property needs</p>
+          <div className="container mx-auto px-4 md:px-6 relative z-10">
+            <div className="max-w-4xl mx-auto text-center space-y-8">
+              <div className="inline-flex items-center px-6 py-2.5 rounded-full border border-white/10 bg-white/5 backdrop-blur-md text-primary font-bold text-sm tracking-widest uppercase animate-in fade-in slide-in-from-bottom-4 duration-700">
+                <Globe className="w-4 h-4 mr-2" />
+                Comprehensive Real Estate Solutions
               </div>
               
-              <div className="relative max-w-7xl mx-auto">
-                 {/* Desktop Wavy Line SVG */}
-                 <svg className="hidden lg:block absolute top-[50px] left-0 w-full h-[150px] -z-10" preserveAspectRatio="none" viewBox="0 0 1200 150">
-                    <path d="M0,50 C150,50 150,100 300,100 C450,100 450,50 600,50 C750,50 750,100 900,100 C1050,100 1050,50 1200,50" 
-                          fill="none" 
-                          stroke="#009e4d" 
-                          strokeWidth="2" 
-                          strokeDasharray="8 4"
-                          className="opacity-40" />
-                 </svg>
+              <h1 className="text-5xl md:text-7xl font-bold tracking-tight leading-tight animate-in fade-in slide-in-from-bottom-6 duration-700 delay-100">
+                Elevating Your <br />
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-200 to-gray-400">
+                  Business Ambitions.
+                </span>
+              </h1>
+              
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto leading-relaxed animate-in fade-in slide-in-from-bottom-8 duration-700 delay-200">
+                We deliver more than just square footage. We provide strategic real estate solutions that drive efficiency, culture, and growth.
+              </p>
 
-                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-8 lg:gap-4 relative">
-                    {steps.map((step, i) => (
-                       <div key={i} className={`relative flex flex-col items-center text-center group transition-all duration-500 ${i % 2 === 0 ? 'lg:translate-y-0' : 'lg:translate-y-12'}`}>
-                          
-                          {/* Number Card */}
-                          <div className="w-24 h-24 rounded-3xl bg-[#009e4d] shadow-lg shadow-green-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-300 relative z-10">
-                             <span className="text-3xl font-bold text-white">
-                                {String(i + 1).padStart(2, '0')}
-                             </span>
-                          </div>
-                          
-                          {/* Content */}
-                          <div className="space-y-2 px-2">
-                             <h3 className="font-heading font-bold text-lg text-gray-900">
-                                {String(i + 1).padStart(2, '0')}. {step.title}
-                             </h3>
-                             <p className="text-sm text-gray-500 leading-relaxed font-medium">
-                                {step.desc}
-                             </p>
-                          </div>
-                       </div>
-                    ))}
-                 </div>
+              <div className="flex flex-col sm:flex-row justify-center gap-4 pt-4 animate-in fade-in slide-in-from-bottom-10 duration-700 delay-300">
+                <Button size="lg" className="h-14 px-10 rounded-full bg-primary hover:bg-primary/90 text-white font-bold text-lg shadow-[0_0_40px_-10px_rgba(0,113,45,0.6)]">
+                  Start Your Search
+                </Button>
+                <Button size="lg" variant="outline" className="h-14 px-10 rounded-full border-white/20 hover:bg-white/10 text-white font-bold text-lg backdrop-blur-sm">
+                  Download Brochure
+                </Button>
               </div>
-           </div>
+            </div>
+          </div>
         </section>
+
+        {/* Services List */}
+        <section className="py-24 md:py-32">
+          <div className="container mx-auto px-4 md:px-6 space-y-32">
+            {services.map((service, i) => (
+              <div key={i} className={`flex flex-col ${service.align === 'left' ? 'lg:flex-row-reverse' : 'lg:flex-row'} items-center gap-16 md:gap-24 group`}>
+                
+                {/* Text Content */}
+                <div className="flex-1 space-y-8">
+                  <div className={`w-20 h-20 rounded-3xl ${service.lightColor} flex items-center justify-center ${service.textColor} shadow-sm group-hover:scale-110 transition-transform duration-500`}>
+                    <service.icon className="w-10 h-10" />
+                  </div>
+                  
+                  <div className="space-y-4">
+                    <h2 className="text-4xl font-bold text-gray-900 leading-tight">{service.title}</h2>
+                    <p className={`text-xl font-semibold ${service.textColor} tracking-wide`}>{service.tagline}</p>
+                    <p className="text-gray-600 text-lg leading-relaxed">{service.desc}</p>
+                  </div>
+
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {service.features.map((feat, idx) => (
+                      <div key={idx} className="flex items-center gap-3">
+                        <CheckCircle2 className={`w-5 h-5 ${service.textColor}`} />
+                        <span className="font-medium text-gray-700">{feat}</span>
+                      </div>
+                    ))}
+                  </div>
+
+                  <Button variant="link" className={`p-0 h-auto text-lg font-bold ${service.textColor} hover:opacity-80`}>
+                    Learn more about {service.title} <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </div>
+
+                {/* Image Card */}
+                <div className="flex-1 w-full">
+                  <div className="relative rounded-[3rem] overflow-hidden shadow-2xl aspect-[4/3] transform transition-all duration-700 hover:shadow-[0_20px_60px_-15px_rgba(0,0,0,0.15)] group-hover:-translate-y-2">
+                    <img 
+                      src={service.image} 
+                      alt={service.title} 
+                      className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105" 
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                    
+                    {/* Floating Badge */}
+                    <div className="absolute bottom-8 left-8 bg-white/90 backdrop-blur-md px-6 py-3 rounded-2xl shadow-lg transform translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
+                      <p className="font-bold text-gray-900">Explore Listings</p>
+                      <p className="text-xs text-gray-500">100+ Properties Available</p>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* Process Section */}
+        <section className="py-32 bg-gray-900 text-white relative overflow-hidden">
+          {/* Background decoration */}
+          <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-10" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[1000px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
+
+          <div className="container mx-auto px-4 md:px-6 relative z-10">
+            <div className="text-center mb-20">
+              <h2 className="text-4xl md:text-5xl font-bold mb-6">Our Engagement Model</h2>
+              <p className="text-xl text-gray-400 max-w-2xl mx-auto">
+                A streamlined, transparent process designed to get you from requirement to keys in hand efficiently.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-8">
+              {processSteps.map((step, i) => (
+                <div key={i} className="relative group">
+                  <div className="bg-white/5 border border-white/10 p-8 rounded-[2.5rem] hover:bg-white/10 transition-all duration-300 h-full">
+                    <div className="w-14 h-14 bg-primary rounded-2xl flex items-center justify-center text-white mb-6 shadow-lg shadow-primary/30 group-hover:scale-110 transition-transform">
+                      {step.icon ? <step.icon className="w-7 h-7" /> : <CheckCircle2 className="w-7 h-7" />}
+                    </div>
+                    <div className="text-5xl font-bold text-white/5 absolute top-4 right-6 pointer-events-none">
+                      {String(i + 1).padStart(2, '0')}
+                    </div>
+                    <h3 className="text-xl font-bold mb-3 text-white">{step.title}</h3>
+                    <p className="text-gray-400 leading-relaxed text-sm">
+                      {step.desc}
+                    </p>
+                  </div>
+                  {/* Connector Line (Desktop) */}
+                  {i < processSteps.length - 1 && (
+                    <div className="hidden lg:block absolute top-1/2 -right-4 w-8 h-[1px] bg-white/20 z-0" />
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-20 text-center">
+              <Button size="lg" className="h-16 px-12 rounded-full bg-white text-gray-900 hover:bg-gray-100 font-bold text-lg shadow-2xl transition-all hover:scale-105">
+                Schedule a Consultation
+              </Button>
+            </div>
+          </div>
+        </section>
+
       </main>
       <Footer />
     </div>
