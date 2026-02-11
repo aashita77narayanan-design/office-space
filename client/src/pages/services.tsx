@@ -69,6 +69,16 @@ export default function Services() {
     }
   ];
 
+  const steps = [
+    { title: "Requirement", desc: "Understanding needs" },
+    { title: "Planning", desc: "Budget & Location" },
+    { title: "Shortlisting", desc: "Curating options" },
+    { title: "Site Visits", desc: "Physical inspection" },
+    { title: "Negotiation", desc: "Best terms" },
+    { title: "Documentation", desc: "Legal formalities" },
+    { title: "Deal Closure", desc: "Handover keys" }
+  ];
+
   return (
     <div className="min-h-screen flex flex-col font-sans bg-white selection:bg-green-100 selection:text-[#009e4d]">
       <Navbar />
@@ -139,30 +149,48 @@ export default function Services() {
            </div>
         </section>
 
-        {/* Process Flow */}
-        <section className="py-32 bg-gray-50 relative overflow-hidden">
-           <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-7xl h-full border-x border-gray-200/50 pointer-events-none" />
-           
+        {/* Updated Wave Process Flow Section */}
+        <section className="py-32 bg-white relative overflow-hidden">
            <div className="container mx-auto px-4 md:px-6 relative z-10">
-              <div className="text-center mb-20">
+              <div className="text-center mb-24">
                  <h2 className="text-4xl md:text-5xl font-heading font-bold mb-4">Our Business Process</h2>
                  <p className="text-xl text-gray-500">Seamless end-to-end execution for your property needs</p>
               </div>
               
-              <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4 relative">
-                 {/* Connecting Line */}
-                 <div className="hidden lg:block absolute top-10 left-0 w-full h-1 bg-gray-200 -z-10" />
+              <div className="relative max-w-7xl mx-auto">
+                 {/* Desktop Wavy Line SVG */}
+                 <svg className="hidden lg:block absolute top-[50px] left-0 w-full h-[150px] -z-10" preserveAspectRatio="none" viewBox="0 0 1200 150">
+                    <path d="M0,50 C150,50 150,100 300,100 C450,100 450,50 600,50 C750,50 750,100 900,100 C1050,100 1050,50 1200,50" 
+                          fill="none" 
+                          stroke="#009e4d" 
+                          strokeWidth="2" 
+                          strokeDasharray="8 4"
+                          className="opacity-40" />
+                 </svg>
 
-                 {[
-                   "Requirement", "Planning", "Shortlisting", "Site Visits", "Negotiation", "Documentation", "Deal Closure"
-                 ].map((step, i) => (
-                    <div key={i} className="relative flex flex-col items-center text-center group">
-                       <div className="w-20 h-20 rounded-full bg-white border-4 border-white shadow-xl flex items-center justify-center text-xl font-bold text-gray-400 mb-6 group-hover:bg-[#009e4d] group-hover:text-white group-hover:-translate-y-2 transition-all duration-300 z-10">
-                          {i + 1}
+                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-7 gap-8 lg:gap-4 relative">
+                    {steps.map((step, i) => (
+                       <div key={i} className={`relative flex flex-col items-center text-center group transition-all duration-500 ${i % 2 === 0 ? 'lg:translate-y-0' : 'lg:translate-y-12'}`}>
+                          
+                          {/* Number Card */}
+                          <div className="w-24 h-24 rounded-3xl bg-[#009e4d] shadow-lg shadow-green-200 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:-translate-y-2 transition-all duration-300 relative z-10">
+                             <span className="text-3xl font-bold text-white">
+                                {String(i + 1).padStart(2, '0')}
+                             </span>
+                          </div>
+                          
+                          {/* Content */}
+                          <div className="space-y-2 px-2">
+                             <h3 className="font-heading font-bold text-lg text-gray-900">
+                                {String(i + 1).padStart(2, '0')}. {step.title}
+                             </h3>
+                             <p className="text-sm text-gray-500 leading-relaxed font-medium">
+                                {step.desc}
+                             </p>
+                          </div>
                        </div>
-                       <span className="font-bold text-lg text-gray-800 group-hover:text-[#009e4d] transition-colors">{step}</span>
-                    </div>
-                 ))}
+                    ))}
+                 </div>
               </div>
            </div>
         </section>
