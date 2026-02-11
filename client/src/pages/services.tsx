@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { 
   Building2, Briefcase, ShoppingBag, Factory, HardHat, 
-  BarChart3, ArrowRight, CheckCircle2, Zap, Trophy, Users, Globe 
+  BarChart3, ArrowRight, CheckCircle2, Zap, Trophy, Users, Globe, Search 
 } from "lucide-react";
 import serviceRetail from "@/assets/images/service-retail.jpg";
 import serviceWarehouse from "@/assets/images/service-warehouse.jpg";
