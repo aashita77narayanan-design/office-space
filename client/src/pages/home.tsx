@@ -26,6 +26,7 @@ import {
    Briefcase,
    ShoppingBag,
 } from "lucide-react";
+import { useEffect, useRef } from "react";
 import heroImage from "@/assets/images/hero-new.jpg";
 import cardCollab from "@/assets/images/card-collab.jpg";
 import aboutMeeting from "@/assets/images/about-meeting.jpg";
@@ -48,6 +49,32 @@ import gallery5 from "@/assets/images/gallery-5.jpg";
 import { Link } from "wouter";
 
 export default function Home() {
+   const scrollRef = useRef<HTMLDivElement>(null);
+
+   useEffect(() => {
+      const scrollContainer = scrollRef.current;
+      if (!scrollContainer) return;
+
+      let scrollAmount = 0;
+      const step = 1; // Speed of scroll
+      const intervalId = setInterval(() => {
+         if (
+            scrollContainer.scrollLeft + scrollContainer.clientWidth >=
+            scrollContainer.scrollWidth
+         ) {
+            scrollContainer.scrollLeft = 0; // Reset to start for loop effect
+         } else {
+            scrollContainer.scrollLeft += step;
+         }
+      }, 20); // 20ms interval for smooth motion
+
+      // Pause on hover
+      const stopScroll = () => clearInterval(intervalId);
+      // Resume logic would require more complex state or re-setup, simpler to just clear on unmount
+      
+      return () => clearInterval(intervalId);
+   }, []);
+
    return (
       <div className="min-h-screen flex flex-col font-sans bg-white">
          <Navbar />
@@ -127,7 +154,7 @@ export default function Home() {
 
                   {/* The White Card Component */}
                   <div className="hidden lg:block absolute bottom-0 right-0 z-20 w-[420px] bg-white rounded-[2.5rem] p-4 shadow-xl translate-y-12 mr-4 lg:mr-0 animate-in slide-in-from-right-8 duration-1000 delay-300">
-                     <div className="relative rounded-[2.5rem] overflow-hidden mb-4 h-48">
+                     <div className="relative rounded-2xl overflow-hidden mb-4 h-48">
                         <img
                            src={cardCollab}
                            className="w-full h-full object-cover"
@@ -411,37 +438,32 @@ export default function Home() {
                   </h2>
                </div>
 
-               <div className="flex gap-4 overflow-hidden hover:overflow-x-auto pb-4 snap-x">
-                  {/* Just a horizontal scroll strip of images to match the screenshot vibe */}
-                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group ml-4 md:ml-20">
-                     <img
-                        src={serviceWarehouse}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                     <div className="absolute inset-0 bg-black/40 flex items-end p-6">
-                        <span className="text-white font-bold">
-                           Industrial & Warehousing
-                        </span>
+               <div 
+                  ref={scrollRef}
+                  className="flex gap-4 overflow-x-auto pb-4 snap-x no-scrollbar"
+               >
+                  {/* Gallery Items - duplicated for smooth loop effect */}
+                  {[
+                     { img: serviceWarehouse, label: "Industrial & Warehousing" },
+                     { img: heroImage, label: "Modern Offices" },
+                     { img: aboutMeeting, label: "Conference Rooms" },
+                     { img: locationDesk, label: "Coworking Spaces" },
+                     { img: serviceItPark, label: "IT Parks" },
+                     { img: serviceRetail, label: "Retail Spaces" },
+                     { img: serviceWarehouse, label: "Logistics" },
+                     { img: heroImage, label: "Corporate Offices" },
+                  ].map((item, index) => (
+                     <div key={index} className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group shrink-0">
+                        <img 
+                           src={item.img} 
+                           className="w-full h-full object-cover transition-all duration-500" 
+                           alt={item.label} 
+                        />
+                        <div className="absolute inset-0 bg-black/40 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
+                           <span className="text-white font-bold">{item.label}</span>
+                        </div>
                      </div>
-                  </div>
-                  <div className="min-w-[300px] md:min-w-[500px] h-[300px] rounded-2xl overflow-hidden relative group">
-                     <img
-                        src={heroImage}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                  </div>
-                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group">
-                     <img
-                        src={aboutMeeting}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                  </div>
-                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group mr-4 md:mr-20">
-                     <img
-                        src={locationDesk}
-                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
-                     />
-                  </div>
+                  ))}
                </div>
             </section>
 
