@@ -26,7 +26,6 @@ import {
    Briefcase,
    ShoppingBag,
 } from "lucide-react";
-import { useEffect, useRef } from "react";
 import heroImage from "@/assets/images/hero-new.jpg";
 import cardCollab from "@/assets/images/card-collab.jpg";
 import aboutMeeting from "@/assets/images/about-meeting.jpg";
@@ -49,127 +48,6 @@ import gallery5 from "@/assets/images/gallery-5.jpg";
 import { Link } from "wouter";
 
 export default function Home() {
-   const scrollRef = useRef<HTMLDivElement>(null);
-   const testimonialScrollRef = useRef<HTMLDivElement>(null);
-
-   // Auto-scroll logic for Gallery
-   useEffect(() => {
-      const scrollContainer = scrollRef.current;
-      if (!scrollContainer) return;
-
-      const step = 1; // Speed of scroll
-      const intervalId = setInterval(() => {
-         if (
-            scrollContainer.scrollLeft + scrollContainer.clientWidth >=
-            scrollContainer.scrollWidth
-         ) {
-            scrollContainer.scrollLeft = 0; // Reset to start for loop effect
-         } else {
-            scrollContainer.scrollLeft += step;
-         }
-      }, 20); // 20ms interval for smooth motion
-
-      return () => clearInterval(intervalId);
-   }, []);
-
-   // Auto-scroll logic for Testimonials (Smooth Continuous)
-   useEffect(() => {
-      const container = testimonialScrollRef.current;
-      if (!container) return;
-
-      const step = 1; // Speed of scroll
-      const interval = setInterval(() => {
-         if (container.scrollLeft + container.clientWidth >= container.scrollWidth) {
-             container.scrollLeft = 0; // Reset to start
-         } else {
-             container.scrollLeft += step;
-         }
-      }, 20); // 20ms interval for smooth continuous flow
-
-      return () => clearInterval(interval);
-   }, []);
-
-   const testimonials = [
-      {
-         type: 'video',
-         img: testimonialVideo,
-         label: 'Client Success',
-      },
-      {
-         type: 'text',
-         text: "Officespaceindore helped us find the perfect IT park space that matches our global standards. Their market insight is unmatched.",
-         author: "Rahul M.",
-         role: "Tech Startup Founder",
-         avatar: avatarDaniel,
-         initials: "RM"
-      },
-      {
-         type: 'text',
-         text: "Professional, transparent, and quick. They understood our retail expansion needs perfectly. Highly recommended.",
-         author: "Priya J.",
-         role: "Retail Brand Manager",
-         avatar: avatarLina,
-         initials: "PJ"
-      },
-      {
-         type: 'text',
-         text: "The best commercial real estate team in Indore. Found our warehouse in record time with excellent terms.",
-         author: "Vikram S.",
-         role: "Logistics Head",
-         avatar: avatar1,
-         initials: "VS"
-      },
-      {
-         type: 'text',
-         text: "Transparency and trust are their core values. Highly impressed with their service and dedication.",
-         author: "Anjali K.",
-         role: "Corporate Director",
-         avatar: avatar2,
-         initials: "AK"
-      },
-      {
-         type: 'text',
-         text: "They helped us negotiate a great deal for our new startup office. Highly recommended for startups.",
-         author: "Sameer T.",
-         role: "Founder",
-         avatar: avatarDaniel, 
-         initials: "ST"
-      },
-      // Added more testimonials as requested
-      {
-         type: 'text',
-         text: "Finding a compliant industrial shed was a challenge until we met the team. Smooth process from day one.",
-         author: "Narendra P.",
-         role: "Manufacturing Unit Head",
-         avatar: avatar1,
-         initials: "NP"
-      },
-      {
-         type: 'text',
-         text: "Excellent portfolio of properties. We got exactly what we were looking for in Vijay Nagar.",
-         author: "Meera R.",
-         role: "Boutique Owner",
-         avatar: avatarLina,
-         initials: "MR"
-      },
-      {
-         type: 'text',
-         text: "Their legal due diligence saved us from a potential bad investment. True professionals.",
-         author: "Rajesh G.",
-         role: "Real Estate Investor",
-         avatar: avatar2,
-         initials: "RG"
-      },
-       {
-         type: 'text',
-         text: "We scaled our operations to 3 new locations in Indore, all handled seamlessly by Officespaceindore.",
-         author: "Karthik B.",
-         role: "Operations Manager",
-         avatar: avatarDaniel,
-         initials: "KB"
-      }
-   ];
-
    return (
       <div className="min-h-screen flex flex-col font-sans bg-white">
          <Navbar />
@@ -249,7 +127,7 @@ export default function Home() {
 
                   {/* The White Card Component */}
                   <div className="hidden lg:block absolute bottom-0 right-0 z-20 w-[420px] bg-white rounded-[2.5rem] p-4 shadow-xl translate-y-12 mr-4 lg:mr-0 animate-in slide-in-from-right-8 duration-1000 delay-300">
-                     <div className="relative rounded-2xl overflow-hidden mb-4 h-48">
+                     <div className="relative rounded-[2.5rem] overflow-hidden mb-4 h-48">
                         <img
                            src={cardCollab}
                            className="w-full h-full object-cover"
@@ -533,37 +411,42 @@ export default function Home() {
                   </h2>
                </div>
 
-               <div 
-                  ref={scrollRef}
-                  className="flex gap-4 overflow-x-auto pb-4 snap-x no-scrollbar"
-               >
-                  {/* Gallery Items - duplicated for smooth loop effect */}
-                  {[
-                     { img: serviceWarehouse, label: "Industrial & Warehousing" },
-                     { img: heroImage, label: "Modern Offices" },
-                     { img: aboutMeeting, label: "Conference Rooms" },
-                     { img: locationDesk, label: "Coworking Spaces" },
-                     { img: serviceItPark, label: "IT Parks" },
-                     { img: serviceRetail, label: "Retail Spaces" },
-                     { img: serviceWarehouse, label: "Logistics" },
-                     { img: heroImage, label: "Corporate Offices" },
-                  ].map((item, index) => (
-                     <div key={index} className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group shrink-0">
-                        <img 
-                           src={item.img} 
-                           className="w-full h-full object-cover transition-all duration-500" 
-                           alt={item.label} 
-                        />
-                        <div className="absolute inset-0 bg-black/40 flex items-end p-6 opacity-0 group-hover:opacity-100 transition-opacity">
-                           <span className="text-white font-bold">{item.label}</span>
-                        </div>
+               <div className="flex gap-4 overflow-hidden hover:overflow-x-auto pb-4 snap-x">
+                  {/* Just a horizontal scroll strip of images to match the screenshot vibe */}
+                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group ml-4 md:ml-20">
+                     <img
+                        src={serviceWarehouse}
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                     />
+                     <div className="absolute inset-0 bg-black/40 flex items-end p-6">
+                        <span className="text-white font-bold">
+                           Industrial & Warehousing
+                        </span>
                      </div>
-                  ))}
+                  </div>
+                  <div className="min-w-[300px] md:min-w-[500px] h-[300px] rounded-2xl overflow-hidden relative group">
+                     <img
+                        src={heroImage}
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                     />
+                  </div>
+                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group">
+                     <img
+                        src={aboutMeeting}
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                     />
+                  </div>
+                  <div className="min-w-[300px] md:min-w-[400px] h-[300px] rounded-2xl overflow-hidden relative group mr-4 md:mr-20">
+                     <img
+                        src={locationDesk}
+                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
+                     />
+                  </div>
                </div>
             </section>
 
             {/* LOCATIONS SECTION - Dark Theme */}
-            <section className="py-24 bg-[#0a0a0a] text-white relative overflow-hidden font-sans">
+            <section className="py-14 bg-[#0a0a0a] text-white relative overflow-hidden font-sans">
                <div className="container mx-auto px-4 md:px-6 relative z-10">
                   {/* Section Header */}
                   <div className="flex flex-col lg:flex-row justify-between items-start lg:items-end mb-20 gap-8">
@@ -769,8 +652,8 @@ export default function Home() {
                </div>
             </section>
 
-            {/* TESTIMONIALS SECTION - SLIDER IMPLEMENTATION */}
-            <section className="py-24 bg-white overflow-hidden">
+            {/* TESTIMONIALS SECTION */}
+            <section className="py-24 bg-white">
                <div className="container mx-auto px-4 md:px-6">
                   {/* Header */}
                   <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-16 gap-6">
@@ -792,82 +675,104 @@ export default function Home() {
                      </Button>
                   </div>
 
-                  {/* Slider Grid */}
-                  <div 
-                     ref={testimonialScrollRef}
-                     className="flex gap-6 overflow-x-auto no-scrollbar pb-8"
-                  >
-                     {testimonials.map((item, index) => (
-                        <div key={index} className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] shrink-0">
-                           {item.type === 'video' ? (
-                              <div className="relative rounded-[2rem] overflow-hidden h-[450px] group w-full">
-                                 <img
-                                    src={item.img}
-                                    alt="Client Success"
-                                    className="w-full h-full object-cover"
-                                 />
-                                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
+                  {/* Grid */}
+                  <div className="grid lg:grid-cols-3 gap-8">
+                     {/* Large Video Card */}
+                     <div className="relative rounded-[2.5rem] overflow-hidden min-h-[400px] group shadow-xl">
+                        <img
+                           src={testimonialVideo}
+                           alt="Client Success"
+                           className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
 
-                                 {/* Play Button - Top Left */}
-                                 <div className="absolute top-8 left-8">
-                                    <button className="w-16 h-16 rounded-full bg-[#ff5722] flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
-                                       <Play className="w-6 h-6 text-white fill-white ml-1" />
-                                    </button>
-                                 </div>
-
-                                 {/* Label - Bottom Left */}
-                                 <div className="absolute bottom-8 left-8">
-                                    <span className="text-white font-medium text-xl drop-shadow-md">
-                                       Community-Driven
-                                    </span>
-                                 </div>
-
-                                 {/* Green Icon - Bottom Right */}
-                                 <div className="absolute bottom-8 right-8">
-                                    <div className="w-12 h-12 bg-[#00712d] rounded-xl flex items-center justify-center shadow-lg text-white">
-                                       <Users className="w-6 h-6" />
-                                    </div>
-                                 </div>
-                              </div>
-                           ) : (
-                              <div className="bg-[#f5f5f7] rounded-[2rem] p-10 flex flex-col h-[450px] w-full relative">
-                                 {/* Stars */}
-                                 <div className="flex gap-1 mb-6">
-                                    {[1, 2, 3, 4, 5].map((star) => (
-                                       <Star
-                                          key={star}
-                                          className="w-4 h-4 fill-[#ff914d] text-[#ff914d]"
-                                       />
-                                    ))}
-                                 </div>
-
-                                 {/* Text */}
-                                 <p className="text-gray-600 text-lg leading-relaxed mb-8 font-medium">
-                                    {item.text}
-                                 </p>
-
-                                 {/* User Profile - Bottom */}
-                                 <div className="flex items-center gap-4 mt-auto">
-                                    <Avatar className="w-10 h-10 border-none bg-transparent">
-                                       <AvatarImage src={item.avatar} className="object-cover rounded-full" />
-                                       <AvatarFallback>{item.initials}</AvatarFallback>
-                                    </Avatar>
-                                    <div>
-                                       <h4 className="font-bold text-gray-900 text-[15px] leading-tight">
-                                          {item.author}
-                                       </h4>
-                                       <p className="text-[13px] text-gray-500 font-medium">
-                                          {item.role}
-                                       </p>
-                                    </div>
-                                 </div>
-
-                                 {/* Quote Icon - Bottom Right - Faint */}
-                                 <Quote className="absolute bottom-10 right-10 w-12 h-12 text-gray-200/50 fill-gray-200/50 rotate-180" />
-                              </div>
-                           )}
+                        <div className="absolute top-8 left-8">
+                           <button className="w-16 h-16 rounded-full bg-[#ff5722] flex items-center justify-center shadow-xl hover:scale-110 transition-transform group border-4 border-white/20">
+                              <Play className="w-6 h-6 text-white fill-white ml-1" />
+                           </button>
                         </div>
-                     ))}
+
+                        <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
+                           <span className="text-white font-bold text-lg drop-shadow-md">
+                              Client Success
+                           </span>
+                           <div className="w-12 h-12 bg-[#009e4d] rounded-xl flex items-center justify-center shadow-lg text-white">
+                              <Users className="w-6 h-6" />
+                           </div>
+                        </div>
+                     </div>
+
+                     {/* Testimonial 1 */}
+                     <div className="bg-gray-50 rounded-[2.5rem] p-8 flex flex-col justify-between relative group hover:shadow-lg transition-shadow">
+                        <div>
+                           <div className="flex gap-1 mb-6">
+                              {[1, 2, 3, 4, 5].map((star) => (
+                                 <Star
+                                    key={star}
+                                    className="w-5 h-5 fill-[#ff914d] text-[#ff914d]"
+                                 />
+                              ))}
+                           </div>
+                           <p className="text-gray-500 text-lg leading-relaxed mb-8">
+                              Officespaceindore helped us find the perfect IT
+                              park space that matches our global standards.
+                              Their market insight is unmatched.
+                           </p>
+                        </div>
+
+                        <div className="flex items-center gap-4 relative z-10">
+                           <Avatar className="w-12 h-12">
+                              <AvatarImage src={avatarDaniel} />
+                              <AvatarFallback>RM</AvatarFallback>
+                           </Avatar>
+                           <div>
+                              <h4 className="font-bold text-foreground">
+                                 Rahul M.
+                              </h4>
+                              <p className="text-sm text-gray-500">
+                                 Tech Startup Founder
+                              </p>
+                           </div>
+                        </div>
+
+                        <Quote className="absolute bottom-8 right-8 w-16 h-16 text-gray-200 fill-gray-200 rotate-180 z-0" />
+                     </div>
+
+                     {/* Testimonial 2 */}
+                     <div className="bg-gray-50 rounded-[2.5rem] p-8 flex flex-col justify-between relative group hover:shadow-lg transition-shadow">
+                        <div>
+                           <div className="flex gap-1 mb-6">
+                              {[1, 2, 3, 4, 5].map((star) => (
+                                 <Star
+                                    key={star}
+                                    className="w-5 h-5 fill-[#ff914d] text-[#ff914d]"
+                                 />
+                              ))}
+                           </div>
+                           <p className="text-gray-500 text-lg leading-relaxed mb-8">
+                              Professional, transparent, and quick. They
+                              understood our retail expansion needs perfectly.
+                              Highly recommended.
+                           </p>
+                        </div>
+
+                        <div className="flex items-center gap-4 relative z-10">
+                           <Avatar className="w-12 h-12">
+                              <AvatarImage src={avatarLina} />
+                              <AvatarFallback>PJ</AvatarFallback>
+                           </Avatar>
+                           <div>
+                              <h4 className="font-bold text-foreground">
+                                 Priya J.
+                              </h4>
+                              <p className="text-sm text-gray-500">
+                                 Retail Brand Manager
+                              </p>
+                           </div>
+                        </div>
+
+                        <Quote className="absolute bottom-8 right-8 w-16 h-16 text-gray-200 fill-gray-200 rotate-180 z-0" />
+                     </div>
                   </div>
                </div>
             </section>
