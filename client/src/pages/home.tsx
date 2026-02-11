@@ -795,66 +795,75 @@ export default function Home() {
                   {/* Slider Grid */}
                   <div 
                      ref={testimonialScrollRef}
-                     className="flex gap-8 overflow-x-auto no-scrollbar pb-8"
+                     className="flex gap-6 overflow-x-auto no-scrollbar pb-8"
                   >
                      {testimonials.map((item, index) => (
                         <div key={index} className="min-w-[320px] md:min-w-[400px] lg:min-w-[450px] shrink-0">
                            {item.type === 'video' ? (
-                              <div className="relative rounded-[2.5rem] overflow-hidden h-[450px] group shadow-xl w-full">
+                              <div className="relative rounded-[2rem] overflow-hidden h-[450px] group w-full">
                                  <img
                                     src={item.img}
                                     alt="Client Success"
                                     className="w-full h-full object-cover"
                                  />
-                                 <div className="absolute inset-0 bg-black/20 group-hover:bg-black/10 transition-colors" />
+                                 <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors" />
 
+                                 {/* Play Button - Top Left */}
                                  <div className="absolute top-8 left-8">
-                                    <button className="w-16 h-16 rounded-full bg-[#ff5722] flex items-center justify-center shadow-xl hover:scale-110 transition-transform group border-4 border-white/20">
+                                    <button className="w-16 h-16 rounded-full bg-[#ff5722] flex items-center justify-center shadow-lg hover:scale-110 transition-transform">
                                        <Play className="w-6 h-6 text-white fill-white ml-1" />
                                     </button>
                                  </div>
 
-                                 <div className="absolute bottom-8 left-8 right-8 flex justify-between items-end">
-                                    <span className="text-white font-bold text-lg drop-shadow-md">
-                                       {item.label}
+                                 {/* Label - Bottom Left */}
+                                 <div className="absolute bottom-8 left-8">
+                                    <span className="text-white font-medium text-xl drop-shadow-md">
+                                       Community-Driven
                                     </span>
-                                    <div className="w-12 h-12 bg-[#009e4d] rounded-xl flex items-center justify-center shadow-lg text-white">
+                                 </div>
+
+                                 {/* Green Icon - Bottom Right */}
+                                 <div className="absolute bottom-8 right-8">
+                                    <div className="w-12 h-12 bg-[#00712d] rounded-xl flex items-center justify-center shadow-lg text-white">
                                        <Users className="w-6 h-6" />
                                     </div>
                                  </div>
                               </div>
                            ) : (
-                              <div className="bg-gray-50 rounded-[2.5rem] p-8 flex flex-col justify-between relative group hover:shadow-lg transition-shadow h-[450px] w-full border border-transparent hover:border-gray-100">
-                                 <div>
-                                    <div className="flex gap-1 mb-6">
-                                       {[1, 2, 3, 4, 5].map((star) => (
-                                          <Star
-                                             key={star}
-                                             className="w-5 h-5 fill-[#ff914d] text-[#ff914d]"
-                                          />
-                                       ))}
-                                    </div>
-                                    <p className="text-gray-500 text-lg leading-relaxed mb-8 line-clamp-4">
-                                       "{item.text}"
-                                    </p>
+                              <div className="bg-[#f5f5f7] rounded-[2rem] p-10 flex flex-col h-[450px] w-full relative">
+                                 {/* Stars */}
+                                 <div className="flex gap-1 mb-6">
+                                    {[1, 2, 3, 4, 5].map((star) => (
+                                       <Star
+                                          key={star}
+                                          className="w-4 h-4 fill-[#ff914d] text-[#ff914d]"
+                                       />
+                                    ))}
                                  </div>
 
-                                 <div className="flex items-center gap-4 relative z-10 mt-auto">
-                                    <Avatar className="w-14 h-14 border-2 border-white shadow-sm">
-                                       <AvatarImage src={item.avatar} />
+                                 {/* Text */}
+                                 <p className="text-gray-600 text-lg leading-relaxed mb-8 font-medium">
+                                    {item.text}
+                                 </p>
+
+                                 {/* User Profile - Bottom */}
+                                 <div className="flex items-center gap-4 mt-auto">
+                                    <Avatar className="w-12 h-12">
+                                       <AvatarImage src={item.avatar} className="object-cover" />
                                        <AvatarFallback>{item.initials}</AvatarFallback>
                                     </Avatar>
                                     <div>
-                                       <h4 className="font-bold text-foreground text-lg">
+                                       <h4 className="font-bold text-gray-900 text-base">
                                           {item.author}
                                        </h4>
-                                       <p className="text-sm text-gray-500 font-medium">
+                                       <p className="text-sm text-gray-500">
                                           {item.role}
                                        </p>
                                     </div>
                                  </div>
 
-                                 <Quote className="absolute bottom-8 right-8 w-16 h-16 text-gray-200 fill-gray-200 rotate-180 z-0" />
+                                 {/* Quote Icon - Bottom Right */}
+                                 <Quote className="absolute bottom-10 right-10 w-12 h-12 text-gray-200 fill-gray-200" />
                               </div>
                            )}
                         </div>
